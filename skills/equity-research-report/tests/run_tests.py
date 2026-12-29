@@ -19,6 +19,9 @@ that come from closed-form arithmetic, not from the engine being tested:
     9  rate parsing judges a path as a whole (0.36 in a percent path is 0.36%, not 36%)
    11  a raw Screener share count comes out in crore, the forecast's unit (a raw count made
        historical EPS zero and the dividend per share in the target near zero)
+  Live prices (live_prices.mark, no network)
+   13  a mark adds dividends and compares with the benchmark; it is refused after a split, on a different
+       share basis, or when stock and benchmark dates differ
   End to end
    10  the synthetic company's value per share matches tests/expected.json (a golden file: catches
        any change in behaviour; regenerate it deliberately with --update-golden)
@@ -33,7 +36,7 @@ import os
 import subprocess
 import sys
 import tempfile
-from datetime import date
+from datetime import date, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
@@ -257,12 +260,44 @@ def test_dead_flex():
     check("12 a flex on a key the three-statement model never reads is caught", ok)
 
 
+def test_live_marks():
+    import copy
+
+    import live_prices as lp
+    ts = lambda d, h=15: int(datetime(2026, 1, d, h, 30, tzinfo=lp.IST).timestamp())  # noqa: E731
+    call = {"ticker": "SYN", "version": 1, "rating": "SELL", "target": 80.0, "date": "2026-01-05",
+            "price_at_call": 100.0, "benchmark_at_call": 1000.0}
+
+    def chart(then, now):
+        return {"meta": {"regularMarketPrice": now, "regularMarketTime": ts(20),
+                         "currentTradingPeriod": {"regular": {"start": ts(20, 9), "end": ts(20)}}},
+                "timestamp": [ts(5, 9), ts(20, 9)], "indicators": {"quote": [{"close": [then, now]}]}}
+    stock, bench = chart(100.0, 90.0), chart(1000.0, 1050.0)
+    stock["events"] = {"dividends": {"a": {"date": ts(12, 9), "amount": 2.0}, "b": {"date": ts(2, 9), "amount": 9.0}}}
+    r = lp.mark(call, stock, bench, ts(20, 12))
+    ok = (close(r["stock_return"], -8.0) and close(r["benchmark_return"], 5.0) and close(r["relative"], -13.0)
+          and r["direction_right"] is True and r["status"] == "LIVE" and r["session"] == "open")
+
+    def refused(s, b):
+        try:
+            lp.mark(call, s, b, ts(20, 12))
+        except ValueError:
+            return True
+        return False
+    split, late = copy.deepcopy(stock), copy.deepcopy(bench)
+    split["events"]["splits"] = {"a": {"date": ts(10, 9)}}
+    late["meta"]["regularMarketTime"] = ts(19)
+    ok = ok and refused(split, bench) and refused(chart(50.0, 45.0), bench) and refused(stock, late)
+    check("13 live marks: dividends in, unlike-for-like refused", ok, f"relative {r['relative']:+.1f}pp")
+
+
 def main():
     update = "--update-golden" in sys.argv
     print("ERIP engine tests (synthetic data only)")
     test_dcf()
     test_rate_parsing()
     test_dead_flex()
+    test_live_marks()
     with tempfile.TemporaryDirectory() as td:
         ts, m = run_synthetic(td)
     test_three_statement(ts)

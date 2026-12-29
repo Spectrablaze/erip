@@ -1182,6 +1182,15 @@ python3 <skill>/scripts/price_ledger.py --root reports observe --ticker T --date
         --price P --benchmark B --source "..."
 ```
 
+**Live price check.** `live_prices.py` marks every open call to the latest NSE price and NIFTY 50.
+It is a view, not a record: it never writes to the ledger, the cover price or the call. It refuses
+a mark after a split or bonus, or when the source's call-date close is over 2% from the ledger's.
+The source is unofficial Yahoo Finance data and can be delayed.
+
+```bash
+python3 <skill>/scripts/live_prices.py --ledger reports/_knowledge/price_ledger.json [-o erip/docs/live.js]
+```
+
 **Engine tests anyone can run.** `tests/run_tests.py` needs no source documents. It checks
 the DCF against closed-form answers: Gordon on a constant-growth stream, RONIC = WACC, the
 stub, the equity bridge and the target. It also checks a fully synthetic company's three

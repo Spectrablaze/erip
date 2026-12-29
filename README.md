@@ -168,6 +168,10 @@ and refuses the push if anything fails.
   - Each original call is marked against the NIFTY 50 from its date, in an append-only ledger.
   - Calls are scored only at their 12-month horizon; until then the marks are interim, and they
     include calls that are currently going the wrong way.
+- **Latest price** (`live_prices.py`): the live page also shows each call against the most recently
+  fetched NSE price and NIFTY 50, with the time of the quote. A GitHub Actions job refreshes it after
+  the close each weekday. It is kept apart from the ledger and never
+  changes a cover price, target or rating.
 
 ## How it works
 

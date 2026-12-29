@@ -192,6 +192,7 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
 </div>
 
 <script src="data.js"></script>
+<script src="live.js"></script>
 <script>
 (function(){
   const D = window.ERIP;
@@ -199,6 +200,9 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
   const inr = v => "INR " + Math.round(v).toLocaleString("en-IN");
   const pct = (v, d=1) => (v*100).toFixed(d) + "%";
   const sgn = v => (v >= 0 ? "+" : "") + (v*100).toFixed(1) + "%";
+  // latest market price per call, written by live_prices.py; the page works without it
+  const LIVE = window.ERIP_LIVE || {marks: {}};
+  const day = s => new Date(s + "T00:00:00Z").toLocaleDateString("en-IN", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
   let co = D[0], caseKey = "base", st = {};
 
   // ---- the DCF, as model.py computes it ------------------------------------------------------
@@ -224,12 +228,12 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
     $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { co = D[+b.dataset.i]; caseKey = "base"; init(); });
   }
   function call(){
-    const p = published(co);
+    const p = published(co), lv = LIVE.marks[co.ticker];
     $("call").innerHTML = `
       <div><div class="lab">${co.ticker}</div><div style="font-weight:700;margin-top:4px">${co.name}</div><div class="sub">Cover ${co.cover_date}</div></div>
       <div><div class="lab">Rating</div><span class="rating ${p.rating}">${p.rating}</span></div>
       <div><div class="lab">Target price</div><div class="big num">${inr(p.target)}</div><div class="sub">Perpetuity DCF, ${co.target.horizon_months}m forward</div></div>
-      <div><div class="lab">Share price</div><div class="big num">${inr(co.cmp)}</div><div class="sub">at the cover date</div></div>
+      <div><div class="lab">Share price</div><div class="big num">${inr(co.cmp)}</div><div class="sub">at the cover date</div>${lv ? `<div class="sub num" style="margin-top:4px"><b>Latest ${inr(lv.price)}</b>, ${day(lv.date)}, ${lv.time} IST</div>` : ""}</div>
       <div><div class="lab">To target</div><div class="big num" style="color:${p.ups < 0 ? "var(--neg)" : "var(--pos)"}">${sgn(p.ups)}</div><div class="sub">bear to bull perpetuity INR ${co.range.low}–${co.range.high}</div></div>`;
     $("btns").innerHTML = `<a class="btn" href="${co.pdf}">Read the report (PDF)</a><a class="btn" href="${co.xlsx}">Excel model, live formulas</a><a class="btn" href="${co.audit}">Audit trail</a>` +
       (co.validation_pack ? `<a class="btn" href="${co.validation_pack}">Validation pack</a>` : "");
@@ -419,10 +423,15 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
         <td class="num">${l ? (l.relative > 0 ? "+" : "") + l.relative.toFixed(1) + "pp" : ""}</td>
         <td>${l ? `${l.status}, day ${l.days} of ${c.horizon_days}; <span class="${l.direction_right === false ? "bad" : "ok"}">${dir}</span>` : ""}</td></tr>`;
     }).join("");
-    const d = T[0].last ? T[0].last.date : "";
-    $("track").innerHTML = `<table><tr><th>Track record: the original published call, marked to ${d}</th><th>Stock</th>
-      <th>${T[0].benchmark_name}</th><th>Relative</th><th>Status</th></tr>${rows}</table>
-      <p class="note">Recorded in an append-only price ledger. A call is scored only at its 12-month horizon; until then these are interim marks, failures included.</p>`;
+    const d = T[0].last ? "marked to " + T[0].last.date : "no ledger mark yet";
+    const lv = LIVE.marks[co.ticker];
+    const live = lv ? `<tr><td>Latest price: v${lv.version} at INR ${lv.price.toLocaleString("en-IN")}, ${day(lv.date)}</td>
+        <td class="num">${sgn(lv.stock_return / 100)}</td><td class="num">${sgn(lv.benchmark_return / 100)}</td>
+        <td class="num">${(lv.relative > 0 ? "+" : "") + lv.relative.toFixed(1)}pp</td>
+        <td>Day ${lv.days}, not a ledger entry; ${lv.direction_right == null ? "n/a" : `<span class="${lv.direction_right ? "ok" : "bad"}">${lv.direction_right ? "right" : "wrong"} so far</span>`}</td></tr>` : "";
+    $("track").innerHTML = `<table><tr><th>Track record: the original published call, ${d}</th><th>Stock</th>
+      <th>${T[0].benchmark_name}</th><th>Relative</th><th>Status</th></tr>${rows}${live}</table>
+      <p class="note">Recorded in an append-only price ledger. A call is scored only at its 12-month horizon; until then these are interim marks, failures included.${lv ? ` The latest price is from ${LIVE.source}, may be delayed, and does not change the report, its target or its rating.` : ""}</p>`;
   }
   function init(){ tabs(); call(); track(); recon(); status(); controls(); setCase("base"); stress(); }
   window.addEventListener("resize", render);
