@@ -346,6 +346,14 @@ def ingest_one(entry: dict, manifest: dict, parse_screener, root: str | None,
         rec["warnings"].append(
             f"share count {sh:,.2f} is outside the plausible crore range — check the "
             "units before trusting market cap, EV or any multiple")
+    # A bonus or split after the last balance sheet leaves the export's share count
+    # on the old basis while the cover-date price is on the new one. The manifest
+    # may then state the current count, with its source; the override is recorded.
+    if entry.get("shares_cr") is not None:
+        rec["warnings"].append(
+            f"share count overridden by the manifest: {sh} -> {float(entry['shares_cr']):,.4f} Cr "
+            f"({entry.get('shares_source') or 'no source given'})")
+        sh = float(entry["shares_cr"])
     rec["shares_cr"] = sh
     if sh is None:
         rec["warnings"].append(
