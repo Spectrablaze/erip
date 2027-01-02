@@ -36,6 +36,33 @@ def _track(root, ticker):
     return out
 
 
+def _mine_life(root, out, J):
+    """For a company valued on mine life (target method "nav"), hand the page nav.py's result and the inputs
+    it needs to mine the rest of the reserve year by year. The perpetuity DCF stays as the cross-check."""
+    from nav import anchor_from, last
+    N, P = J("data/nav.json"), J("data/nav_inputs.json")
+    first = ("forecast_years", "remaining_mine_life", "working_capital_recovered")
+    for k, c in out["cases"].items():
+        n, p = N["cases"][k], P["cases"][k]
+        ts = J(f"data/three_statement/scenarios/{k}/model.json")
+        prod = p["prod"][-len(c["fcff"]):]
+        c["value"] = n["value_per_share"]
+        c["nav"] = {"anchor": anchor_from(ts), "tonnes": prod[-1], "forecast_tonnes": sum(prod), "price": p["px"][-1],
+                    "levy": P["levy"], "reserve": n["reserve_mt"], "price_growth": N["price_growth"],
+                    "cost_inflation": N["cost_inflation"], "last_year": n["last_year"], "first_fy": P["first_fy"],
+                    "other": {a: b for a, b in n["bridge"].items() if a not in first}}
+        r = out["reconciliation"][k]
+        r["python"] = r["python_exact"] = n["value_per_share"]
+    out["range"] = {a: round(b) for a, b in N["range"].items()}
+    spec = J("data/charts_erip.json")
+    charts = spec if isinstance(spec, list) else spec.get("charts", [])
+    tor = next(c["args"] for c in charts if c.get("fn") == "tornado")
+    r1 = lambda v: round(v, 1)
+    out["tornado"] = [dict(d, low=r1(d["low"]), high=r1(d["high"])) for d in tor["drivers"]]
+    out["tornado_base"] = r1(tor["base_value"])
+    return out
+
+
 def company(root, links):
     J = lambda p: json.load(open(os.path.join(root, p), encoding="utf-8"))
     M, S3, A = J("data/model.json"), J("data/scenarios_3s.json"), J("data/assumptions.json")
@@ -57,7 +84,7 @@ def company(root, links):
                     "g": t["terminal_growth"], "revenue": c.get("revenue")}
     ff = [m for m in P.get("football_field", []) if "52" not in m.get("label", "")]
     ts = J(S3["cases"]["base"]["three_statement"])
-    return {
+    out = {
         "ticker": ticker, "name": name, "cmp": BR["Current market price (INR)"],
         "house_multiple": M["dcf"]["target"].get("exit_multiple") or 10, "round": M["dcf"]["target"]["round"],
         "buy_above": M["dcf"]["target"]["buy_above"] * 100, "sell_below": -M["dcf"]["target"]["sell_below"] * 100,
@@ -82,6 +109,7 @@ def company(root, links):
         "track_record": _track(root, ticker),
         **links.get(ticker, {}),
     }
+    return _mine_life(root, out, J) if out["target"].get("method") == "nav" else out
 
 
 def main():

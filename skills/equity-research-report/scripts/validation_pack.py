@@ -183,6 +183,7 @@ def python_vs_excel(root):
     if not wb or not any("lines" in c for c in wb["cases"].values()):
         return None, "<p>The workbook check has no line reads. Rerun live_valuation.py --recalc.</p>"
     worst, out, compared = 0.0, [], 0
+    nav = (_j(root, "data", "nav.json") or {}).get("cases")     # mine-life companies: the value is nav.py's
     summary = []
     for case in CASES:
         py, xl = python_lines(root, case), wb["cases"].get(case)
@@ -199,6 +200,10 @@ def python_vs_excel(root):
             if k in xl["scalars"]:
                 diffs[k] = abs(v - xl["scalars"][k])
                 compared += 1
+        if nav:
+            py["perpetuity"], py["value"] = py["value"], nav[case]["value_per_share"]
+            diffs["mine life"] = (xl.get("nav") or {}).get("widest_gap_cr", float("inf"))
+            compared += (xl.get("nav") or {}).get("lines", 0)
         dv = abs(py["value"] - xl["value"])
         diffs["value"] = dv if dv > 0.005 else 0.0      # the workbook value is stored to the paisa
         worst = max(worst, max(diffs.values()))
@@ -216,6 +221,12 @@ def python_vs_excel(root):
         out.append('<tr class="diff"><td>Difference</td>' + "".join(f'<td class="num">{abs(x - y):.4f}</td>' for x, y in zip(a, b)) + "</tr>")
     out.append("</table></div>")
     # bridge, every case
+    if nav:
+        out.append("<p>Those ten years are followed by the mine-life schedule (tonnes, revenue, levies, costs, tax, capex and "
+                   "cash flow for every year until the reserve is gone). It is compared line by line too: "
+                   + "; ".join(f"{c} {x['nav']['lines']} lines, widest gap INR {x['nav']['widest_gap_cr']:.1e} Cr" for c, _, x, _ in summary)
+                   + ". The table below is the perpetuity DCF, kept as a cross-check; its last row is the mine-life value "
+                     "the target is set on.</p>")
     out.append("<h3>Valuation steps, every scenario</h3><div class=\"scroll\"><table><tr><th>Step</th>"
                + "".join(f"<th>{c.title()} Python</th><th>{c.title()} Excel</th>" for c, *_ in summary) + "<th>Largest difference</th></tr>")
     for k, name in SCALAR_NAMES.items():
@@ -225,7 +236,10 @@ def python_vs_excel(root):
                         for c, p, x, d in summary)
         out.append(f"<tr><td>{name}</td>{cells}<td class=\"num\">{max(d.get(k, 0) for *_, d in summary):.6f}</td></tr>")
     cells = "".join(f'<td class="num">{p["value"]:.4f}</td><td class="num">{x["value"]:.2f}</td>' for c, p, x, d in summary)
-    out.append(f"<tr><td><b>Value per share (INR)</b></td>{cells}<td class=\"num\">{max(d['value'] for *_, d in summary):.4f}</td></tr></table></div>")
+    if nav:
+        out.append("<tr><td>Perpetuity DCF per share (INR), cross-check</td>" + "".join(
+            f'<td class="num">{p["perpetuity"]:.4f}</td><td class="num">-</td>' for c, p, x, d in summary) + "<td></td></tr>")
+    out.append(f"<tr><td><b>{'Mine-life value' if nav else 'Value'} per share (INR)</b></td>{cells}<td class=\"num\">{max(d['value'] for *_, d in summary):.4f}</td></tr></table></div>")
     ok = worst <= TOL_LINE
     head = (f"<p>{compared} numbers compared across {len(summary)} scenarios. Excel values come from the workbook after "
             f"LibreOffice recalculates it with the scenario switch set to each case (run {e(wb['run_at'])}); Python values "
@@ -235,12 +249,45 @@ def python_vs_excel(root):
 
 
 # ---------------------------------------------------------------- 4 valuation
+NAV_NAMES = {"forecast_years": "PV of the forecast years", "remaining_mine_life": "PV of the years after, until the reserve is gone",
+             "working_capital_recovered": "PV of working capital recovered at the end", "less_net_debt": "Net cash (net debt if negative)",
+             "less_leases": "Less: lease liabilities", "less_minority_interest": "Less: minority interest",
+             "less_mine_closure": "Less: mine closure provision", "other_investments": "Add: other investments",
+             "joint_venture": "Add: joint venture"}
+
+
+def mine_life(N):
+    """Mine-life value: its bridge per scenario, the years after the forecast, and every flex."""
+    C = [(k, N["cases"][k]) for k in CASES if k in N["cases"]]
+    head = "".join(f"<th>{k.title()}</th>" for k, _ in C)
+    row = lambda lab, f: f"<tr><td>{lab}</td>" + "".join(f'<td class="num">{f(c)}</td>' for _, c in C) + "</tr>"
+    out = [f"<h3>Mine-life value, INR Cr unless stated (this sets the target)</h3><table><tr><th>Step</th>{head}</tr>"]
+    out += [row(lab, lambda c, k=k: n(c["bridge"][k], 0)) for k, lab in NAV_NAMES.items()]
+    out += [row("Equity at the balance-sheet date", lambda c: n(c["equity_at_balance_date"], 0)),
+            row("<b>Value per share, INR, at the cover date</b>", lambda c: n(c["value_per_share"], 2)),
+            row("Reserve mined (MT)", lambda c: n(c["tonnes_mined"], 0)), row("Last year of mining", lambda c: f'FY{c["last_year"]}'),
+            row("Discount rate", lambda c: f'{c["wacc"] * 100:.2f}%'), "</table>"]
+    b = N["cases"]["base"]
+    first = b["last_year"] - b["years_after_forecast"]
+    cols = (("tonnes", "Tonnes (MT)", 1), ("revenue", "Revenue", 0), ("levies", "Levies", 0), ("opex", "Operating cost", 0),
+            ("ebitda", "EBITDA", 0), ("tax", "Tax", 0), ("capex", "Capex", 0), ("fcff", "Free cash flow", 0))
+    out.append("<h3>Base case, each year after the forecast (INR Cr)</h3><table><tr><th>Year</th>" + "".join(f"<th>{c[1]}</th>" for c in cols) + "</tr>")
+    out += [f'<tr><td>FY{first + r["k"]}</td>' + "".join(f'<td class="num">{n(r[k], d)}</td>' for k, _, d in cols) + "</tr>" for r in b["tail"]]
+    out.append("</table><h3>One change at a time, INR per share</h3><table><tr><th>Change</th><th>Value</th><th>Against base</th><th>Mined until</th></tr>")
+    out += [f'<tr><td>{e(f["label"])}</td><td class="num">{n(f["value_per_share"], 1)}</td><td class="num">{f["change"]:+.1f}</td>'
+            f'<td class="num">FY{f["last_year"]}</td></tr>' for f in sorted(N["flexes"].values(), key=lambda f: f["change"])]
+    out.append("</table>")
+    return out
+
+
 def valuation(root):
     m = _j(root, "data", "model.json")
     if not m:
         return None, ""
     d = m["dcf"]
-    out = ['<h3>Enterprise value to equity value, base case</h3><table class="bridge">']
+    N = _j(root, "data", "nav.json")
+    out = mine_life(N) if N else []
+    out.append(f'<h3>{"Cross-check, perpetuity DCF: enterprise" if N else "Enterprise"} value to equity value, base case</h3><table class="bridge">')
     for k, v in d["bridge"].items():
         if k == "Less: net debt" and isinstance(v, (int, float)) and v > 0:
             k = "Add: net cash"                  # net debt is negative: the bridge adds cash
@@ -276,7 +323,8 @@ def valuation(root):
             out.append(f'<tr><td>{e(r["label"])}</td><td class="num">{r["low"]}</td><td class="num">{r["high"]}</td>'
                        f'<td class="num">{abs(r["high"] - r["low"])}</td></tr>')
         out.append(f'</table><p>Base case INR {tor["base_value"]}.</p>')
-    return {"value_per_share": d["bridge"].get("Intrinsic value per share (INR)")}, "".join(out)
+    return {"value_per_share": N["cases"]["base"]["value_per_share"] if N
+            else d["bridge"].get("Intrinsic value per share (INR)")}, "".join(out)
 
 
 # ---------------------------------------------------------------- 5 assumptions
@@ -409,6 +457,8 @@ def build(root):
     docs = "".join(f'<tr><td>{e(d["id"])}</td><td>{e(d["kind"])}</td><td>{e(d["path"])}</td><td>{d.get("pages") or "-"}</td>'
                    f'<td><code>{e(d["sha256"][:16])}</code></td></tr>' for d in SR.get("documents", []))
     title = f'{D.get("company", "")} validation pack'
+    nav_line = (f'python skills/equity-research-report/scripts/nav.py --root reports/{e(D.get("ticker", "T"))} '
+                f'--sector "{e(D.get("sector", ""))}"\n') if _j(root, "data", "nav.json") else ""
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(D.get("ticker", ""))} validation pack</title><style>{CSS}</style></head><body><main>
 <h1>{e(title)}</h1>
@@ -423,8 +473,8 @@ where judgement enters, and they are shown as such.</p>
 {"".join(parts)}
 <h2 id="sources">Inputs (hashed)</h2><table><tr><th>ID</th><th>Kind</th><th>File</th><th>Pages</th><th>SHA-256 (first 16)</th></tr>{docs}</table>
 <h2 id="reproduce">Reproduce</h2><p>From the repository root, with the inputs in place:</p>
-<pre><code>python skills/equity-research-report/scripts/scenario_runs.py --root reports/{e(D.get("ticker", "T"))} --sector {e(D.get("sector", ""))}
-python skills/equity-research-report/scripts/workbook/live_valuation.py --root reports/{e(D.get("ticker", "T"))} --out model.xlsx --recalc
+<pre><code>python skills/equity-research-report/scripts/scenario_runs.py --root reports/{e(D.get("ticker", "T"))} --sector "{e(D.get("sector", ""))}"
+{nav_line}python skills/equity-research-report/scripts/workbook/live_valuation.py --root reports/{e(D.get("ticker", "T"))} --out model.xlsx --recalc
 python skills/equity-research-report/scripts/validation_pack.py --root reports/{e(D.get("ticker", "T"))}
 python skills/equity-research-report/tests/run_tests.py</code></pre>
 </main></body></html>"""

@@ -14,6 +14,10 @@ also as formulas, so nothing a client sees is a pasted number:
 
     python live_valuation.py --root reports/<T> --out reports/<T>/<Name>_ERIP_Model.xlsx
 
+Where target_policy.method is "nav" (a finite orebody), a NAV sheet (nav_sheet.py) carries the
+mine-life valuation and the target, the DCF sheet becomes a comparison, and Scenarios gains one
+cell that moves the ore price through the statements.
+
 Reads data/scenarios_3s.json (from scenario_runs.py), each case's three-statement workbook under
 data/three_statement/scenarios/<case>/, data/assumptions.json and the report's target settings.
 Then recalculate it (lo_recalc.py) so the file carries values as well as formulas.
@@ -25,6 +29,9 @@ import json
 import os
 
 import openpyxl
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nav_sheet
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as COL
 from openpyxl.worksheet.datavalidation import DataValidation
@@ -102,6 +109,10 @@ def build(root, out):
     A = json.load(open(os.path.join(root, "data", "assumptions.json"), encoding="utf-8"))
     cfg_p = os.path.join(root, "data", "valuation_settings.json")
     cfg = json.load(open(cfg_p, encoding="utf-8")) if os.path.exists(cfg_p) else {}
+    nav = (A.get("target_policy") or {}).get("method") == "nav"
+    if nav:
+        rd = lambda f: json.load(open(os.path.join(root, "data", f), encoding="utf-8"))
+        NI, NV = rd("nav_inputs.json"), rd("nav.json")
     cases = list(S3["cases"])
     order = ["base"] + [c for c in ("bull", "bear") if c in cases] + [c for c in cases if c not in ("base", "bull", "bear")]
     ts = lambda c: os.path.join(root, "data", "three_statement", "scenarios", c, "model.xlsx")
@@ -147,6 +158,9 @@ def build(root, out):
     Sc.put(5, 2, "=CHOOSE($B$4," + ",".join(f'"{c.title()}"' for c in order) + ")", fmt="@", bold=True)
     Sc.label(5, "Active case")
     SEL = "Scenarios!$B$4"
+    if nav:
+        Sc.label(6, f"Ore price change, {years[1]} onwards (0% = approved case)", bold=True)
+        Sc.put(6, 2, 0, "input", PCT)
 
     row = 7
     Sc.header(row, years)
@@ -158,16 +172,31 @@ def build(root, out):
         row += 1
         blocks[c] = {}
         for r, lab, paths in varying:
-            Sc.label(row, lab, indent=1)
+            memo = nav and lab == "Depreciation (% sales)"    # the statements charge % of opening net block
+            Sc.label(row, lab + ("  [memo: statements use % of net fixed assets]" if memo else ""), indent=1)
             fmt = D.cell(r, fc[0]).number_format
             for i, v in enumerate(paths[c]):
-                Sc.put(row, 2 + i, v, "input", fmt)
+                Sc.put(row, 2 + i, v, "formula" if memo else "input", fmt)
             blocks[c][r] = row
             row += 1
         Sc.label(row, "Terminal growth", indent=1)
         Sc.put(row, 2, tg[c], "input", PCT)
         blocks[c]["tg"] = row
         row += 1
+        if nav:
+            Sc.label(row, "Ore reserve (MT)", indent=1)
+            Sc.put(row, 2, NI["cases"][c]["reserve_mt"], "input", "#,##0")
+            blocks[c]["reserve"] = row
+            row += 1
+            # Fixed, not inputs: the revenue and margin paths above were built from these two rows, so
+            # changing them here alone would move the levies and nothing else.
+            for key, lab, fmt in (("prod", "Tonnes produced (MT)  [behind the paths above; fixed]", "0.0"),
+                                  ("px", "Ore price (INR per tonne)  [behind the paths above; fixed]", "#,##0")):
+                Sc.label(row, lab, indent=1)
+                for i, v in enumerate(NI["cases"][c][key][-N:]):
+                    Sc.put(row, 2 + i, v, "formula", fmt)
+                blocks[c][key] = row
+                row += 1
         if why:
             ws.cell(row, 1, why[:400]).font = Font(size=8, italic=True, color="FF595959")
             ws.cell(row, 1).alignment = Alignment(wrap_text=False)
@@ -176,13 +205,56 @@ def build(root, out):
 
     Sc.section(row, "Active path  (feeds the Drivers sheet)")
     row += 1
-    active = {}
+    active, NF = {}, {}
+    pick = lambda key, col: f"CHOOSE({SEL}," + ",".join(f"{col}{blocks[c][key]}" for c in order) + ")"
+    if nav:
+        # The price cell scales revenue and levies and leaves tonnes, operating cost, capex and
+        # depreciation in rupees where they were, exactly as a rebuilt price case does.
+        lab_of = {lab: r for r, lab, _ in varying}
+        need = {"Revenue growth", "EBITDA margin", "Capex (% sales)"}
+        if not need <= set(lab_of):
+            raise SystemExit(f"the price cell needs these drivers to switch by case: {sorted(need - set(lab_of))}")
+        pth = {lab: p for _, lab, p in varying}
+        if "Gross margin" in pth and pth["Gross margin"] != pth["EBITDA margin"]:
+            raise SystemExit("the price cell assumes gross margin equals EBITDA margin")
+        Sc.label(row, "Ore reserve (MT)", indent=1)
+        Sc.put(row, 2, "=" + pick("reserve", "B"), fmt="#,##0")
+        NF["reserve"] = f"$B${row}"
+        for k, (key, lab, fmt) in enumerate((("prod", "Tonnes produced (MT)", "0.0"), ("mult", "Price multiplier", "0.000"),
+                                             ("price", "Ore price after the price change (INR per tonne)", "#,##0"),
+                                             ("rev0", "Revenue before the price change", NUM),
+                                             ("lsh", "Levies as a share of that revenue", PCT))):
+            NF[key] = row + 1 + k
+            Sc.label(row + 1 + k, lab, indent=1)
+            for i in range(N):
+                col, pc = COL(2 + i), COL(1 + i)
+                prev = f"'Income Statement'!{COL(last_hist)}{R['Income Statement']['Revenue']}" if i == 0 else f"{pc}{row + 1 + k}"
+                f = {"prod": lambda: "=" + pick("prod", col), "mult": lambda: "=1" if i == 0 else "=1+$B$6",
+                     "price": lambda: f"={pick('px', col)}*{col}{NF['mult']}",
+                     "rev0": lambda: f"={prev}*(1+{pick(lab_of['Revenue growth'], col)})",
+                     "lsh": lambda: f"={nav_sheet.LEVY}*{col}{NF['prod']}*{pick('px', col)}/10/{col}{NF['rev0']}"}[key]()
+                Sc.put(row + 1 + k, 2 + i, f, fmt=fmt)
+        row += 6
+
+    def switched(r, lab, i):
+        col = COL(2 + i)
+        raw = pick(r, col)
+        if not nav:
+            return "=" + raw
+        m = f"{col}{NF['mult']}"
+        if lab == "Revenue growth":
+            return "=" + raw if i == 0 else f"=(1+{raw})*{m}/{COL(1 + i)}{NF['mult']}-1"
+        if lab in ("EBITDA margin", "Gross margin"):
+            return f"=1-{col}{NF['lsh']}-(1-{col}{NF['lsh']}-{raw})/{m}"
+        if lab in ("Capex (% sales)", "Depreciation (% sales)"):
+            return f"={raw}/{m}"
+        raise SystemExit(f"no rule for how the ore price moves the driver '{lab}'")
+
     for r, lab, _ in varying:
         Sc.label(row, lab, indent=1)
         fmt = D.cell(r, fc[0]).number_format
         for i in range(N):
-            col = COL(2 + i)
-            Sc.put(row, 2 + i, "=CHOOSE(" + SEL + "," + ",".join(f"{col}{blocks[c][r]}" for c in order) + ")", fmt=fmt)
+            Sc.put(row, 2 + i, switched(r, lab, i), fmt=fmt)
         active[r] = row
         row += 1
     Sc.label(row, "Terminal growth", indent=1)
@@ -195,25 +267,31 @@ def build(root, out):
     # No probability weights: they were never evidenced, so the cases are shown as a range.
     Sc.section(row, "Scenario values  (INR per share; recorded with the selector at each case; a range, not weighted)")
     row += 1
-    Sc.header(row, ["Value", "Target"], label="Case")
+    VF = '#,##0.00' if nav else INR
+    Sc.header(row, ["Value", "Target"] + (["DCF"] if nav else []), label="Case")
     row += 1
     first = row
     for c in order:
         Sc.label(row, c.title(), indent=1)
-        Sc.put(row, 2, S3["cases"][c]["intrinsic_value_per_share"], "input", INR)
-        Sc.put(row, 3, S3["cases"][c].get("target"), "input", INR)
+        if nav:
+            Sc.put(row, 2, NV["cases"][c]["value_per_share"], "input", VF)
+            Sc.put(row, 3, NV["cases"][c]["target"], "input", INR)
+            Sc.put(row, 4, S3["cases"][c]["intrinsic_value_per_share"], "input", INR)
+        else:
+            Sc.put(row, 2, S3["cases"][c]["intrinsic_value_per_share"], "input", INR)
+            Sc.put(row, 3, S3["cases"][c].get("target"), "input", INR)
         row += 1
     RANGE_ROWS = (first, row - 1)
     row += 1
-    Sc.label(row, "Live value, active case (DCF sheet)")
+    Sc.label(row, f"Live value, active case ({'NAV' if nav else 'DCF'} sheet)")
     live_ref_row = row
     row += 1
     Sc.label(row, "Recorded value, active case")
-    Sc.put(row, 2, f"=INDEX(B{first}:B{first + len(order) - 1},{SEL})", fmt=INR)
+    Sc.put(row, 2, f"=INDEX(B{first}:B{first + len(order) - 1},{SEL})", fmt=VF)
     row += 1
-    Sc.label(row, "Difference (must be 0)", bold=True)
-    Sc.put(row, 2, f"=ROUND(B{live_ref_row},0)-B{row - 1}", fmt=INR, bold=True)
-    ws.column_dimensions["A"].width = 52
+    Sc.label(row, "Difference (must be 0" + (" on the approved inputs)" if nav else ")"), bold=True)
+    Sc.put(row, 2, f"=ROUND(B{live_ref_row}-B{row - 1},2)" if nav else f"=ROUND(B{live_ref_row},0)-B{row - 1}", fmt=VF, bold=True)
+    ws.column_dimensions["A"].width = 66 if nav else 52
     for i in range(N):
         ws.column_dimensions[COL(2 + i)].width = 11
     ws.freeze_panes = "B8"
@@ -314,6 +392,7 @@ def build(root, out):
     ws = wb.create_sheet("DCF")
     F = Sheet(ws, proto)
     F.title(f"{D['A1'].value.split(' - ')[0]} - DCF",
+            "Comparison only: a perpetuity assumes the ore never runs out. The target comes from the NAV sheet" if nav else
             "FCFF from the linked statements; stub-period discounting from the balance-sheet date; exit-multiple target")
     F.header(4, years)
     IS, SCH, DRV = R["Income Statement"], R["Schedules"], R["Drivers"]
@@ -444,6 +523,10 @@ def build(root, out):
         ("vps_alt", "Value per share at alternative exit (INR)",
          f"=({{sum_pv}}+{{alt}}*{{ebitda_n}}/(1+{{wacc}})^{LASTC}22-{{nd}}-{{lease}}-{{nci}}+{{nonop}})*{{roll}}/{{sh}}", "formula", INR),
     ]
+    if nav:       # the target block lives on the NAV sheet; no exit multiple was approved for a finite mine
+        cut = next(i for i, x in enumerate(spec2) if x[0] == "ups") + 1
+        spec2 = spec2[:cut] + [(None, None, None, None, None), ("sec", "What that terminal value implies", None, None, None)] + \
+            [x for x in spec2 if x[0] in ("ebitda_n", "impl")]
     notes = {"nd": "assumptions.json net_debt, as at the balance-sheet date",
              "lease": "assumptions.json lease_liabilities (annual report)",
              "nci": "assumptions.json minority_interest (annual report)",
@@ -474,26 +557,40 @@ def build(root, out):
 
     def row_of(k):
         return int(REF[k].split("$")[-1])
-    ws.column_dimensions["A"].width = 58
+
+    LOC = {k: "DCF!" + v.replace("$", "") for k, v in REF.items()}
+    if nav:
+        _dcf_ws = ws
+        name = D["A1"].value.split(" - ")[0]
+        NREF, TAIL_ROWS = nav_sheet.write(
+            wb, Sheet(wb.create_sheet("NAV"), proto), NF, NI, int(NI["first_fy"]), name, REF, KE, WACC, TP, DPS_REF, SEL, fc, R,
+            {"n": N, "first": f"FY{int(NI['first_fy']) % 100:02d}", "inr": INR, "rate": _rate})
+        LOC.update({"nav_" + k: "NAV!" + v.replace("$", "") for k, v in NREF.items()})
+        LOC.update({k: "NAV!" + NREF[k].replace("$", "") for k in ("tmeth", "hor", "tgt", "ups_t", "rating")})
+        ws = _dcf_ws
+    ws.column_dimensions["A"].width = 66 if nav else 58
     for i in range(N):
         ws.column_dimensions[COL(2 + i)].width = 11
     ws.freeze_panes = "B5"
-    wb["Scenarios"].cell(live_ref_row, 2, f"=DCF!B{row_of('vps')}")
-    wb["Scenarios"].cell(live_ref_row, 2).number_format = INR
+    VPS = LOC["nav_vps" if nav else "vps"]
+    wb["Scenarios"].cell(live_ref_row, 2, f"={VPS}")
+    wb["Scenarios"].cell(live_ref_row, 2).number_format = VF
     wb["Scenarios"].cell(live_ref_row, 2).font = Font(color=GREEN)
 
     # ---- Sensitivity ---------------------------------------------------------------------------
     ws = wb.create_sheet("Sensitivity")
     T = Sheet(ws, proto)
     T.title(f"{D['A1'].value.split(' - ')[0]} - Sensitivity",
+            "Value per share (INR); the WACC tables are live, the tests in the middle are recorded" if nav else
             "Value per share (INR); every cell recomputes the DCF from the FCFF row")
     X = {k: "DCF!" + v for k, v in REF.items()}
     pv = (f"SUMPRODUCT(DCF!${FIRSTC}$14:${LASTC}$14,DCF!${FIRSTC}$21:${LASTC}$21,"
           f"1/(1+{{w}})^DCF!${FIRSTC}$22:${LASTC}$22)")
     T.label(4, "Step (WACC and growth)", bold=True)
     T.put(4, 2, 0.005, "input", PCT)
-    T.label(5, "Step (exit multiple)", bold=True)
-    T.put(5, 2, 2, "input", MULT)
+    if not nav:
+        T.label(5, "Step (exit multiple)", bold=True)
+        T.put(5, 2, 2, "input", MULT)
 
     def grid(top, title, col_lab, col_val, cell_f):
         T.section(top, title)
@@ -513,14 +610,43 @@ def build(root, out):
         tv_cell = lambda w, g: f"DCF!${LASTC}$10*(1+{g})*(1-{g}/{X['ronic']})/({w}-{g})"
     else:
         tv_cell = lambda w, g: f"DCF!${LASTC}$14*(1+{g})/({w}-{g})"
-    nxt = grid(7, "WACC x terminal growth (perpetuity value per share)", "terminal growth",
+    top = 7
+    if nav:
+        X.update({k: "NAV!" + v for k, v in NREF.items()})
+        a_, b_ = TAIL_ROWS
+        T.section(top, "WACC and the mine-life value (live, active case)")
+        for j, h in enumerate(("Value today", "Change", "Target")):
+            T.put(top + 1, 2 + j, h, fmt="@", bold=True).alignment = Alignment(horizontal="right")
+        T.put(top + 1, 1, "WACC", fmt="@", bold=True)
+        for i in range(5):
+            rr = top + 2 + i
+            T.put(rr, 1, f"={X['wacc']}+({i - 2})*$B$4", fmt="0.00%", bold=True)
+            T.put(rr, 2, f"=({pv.format(w=f'$A{rr}')}+SUMPRODUCT(NAV!$P${a_}:$P${b_},1/(1+$A{rr})^NAV!$Q${a_}:$Q${b_})"
+                         f"+{X['eq']}-{X['ev']})*{X['roll']}/{X['sh']}", fmt=VF, bold=i == 2)
+            T.put(rr, 3, f"=B{rr}-{X['vps']}", fmt='+0.0;-0.0;0.0')
+            T.put(rr, 4, f"=ROUND((B{rr}*(1+{X['ke']})^({X['hor']}/12)-{X['dps']}*{X['hor']}/12)/{X['rnd']},0)*{X['rnd']}", fmt=INR)
+        top += 8
+        T.section(top, "Tests on the base case (recorded from nav.py, not live)")
+        for j, h in enumerate(("Value today", "Change", "Ore ends")):
+            T.put(top + 1, 2 + j, h, fmt="@", bold=True).alignment = Alignment(horizontal="right")
+        top += 2
+        for x in NV["flexes"].values():
+            T.label(top, x["label"], 1)
+            T.put(top, 2, x["value_per_share"], fmt=VF)
+            T.put(top, 3, x["change"], fmt='+0.0;-0.0;0.0')
+            T.put(top, 4, f"FY{x['last_year'] % 100:02d}", fmt="@").alignment = Alignment(horizontal="right")
+            top += 1
+        top += 1
+        X = {k: "DCF!" + v for k, v in REF.items()}
+    nxt = grid(top, "WACC x terminal growth (perpetuity value per share" + ("; comparison only)" if nav else ")"), "terminal growth",
                lambda k: f"={X['g']}+({k})*$B$4",
                lambda w, g: (f"=IF({g}>={w},NA(),({pv.format(w=w)}+{tv_cell(w, g)}"
                              f"/(1+{w})^DCF!${LASTC}$22{tail})"))
-    grid(nxt, "WACC x exit multiple (value per share at exit)", "exit EV/EBITDA",
-         lambda k: f"={X['mult']}+({k})*$B$5",
-         lambda w, m: f"=({pv.format(w=w)}+{m}*{X['ebitda_n']}/(1+{w})^DCF!${LASTC}$22{tail}")
-    ws.column_dimensions["A"].width = 30
+    if not nav:
+        grid(nxt, "WACC x exit multiple (value per share at exit)", "exit EV/EBITDA",
+             lambda k: f"={X['mult']}+({k})*$B$5",
+             lambda w, m: f"=({pv.format(w=w)}+{m}*{X['ebitda_n']}/(1+{w})^DCF!${LASTC}$22{tail}")
+    ws.column_dimensions["A"].width = 52 if nav else 30
     for j in range(5):
         ws.column_dimensions[COL(2 + j)].width = 12
 
@@ -555,10 +681,10 @@ def build(root, out):
             X_.section(r, f"Two drivers at once: value per share (rows {g['y']['label']}, columns {g['x']['label']})")
             r += 1
             for j, x in enumerate(g["x"]["steps"]):
-                X_.put(r, 2 + j, f"{x:+}pp", fmt="@", bold=True)
+                X_.put(r, 2 + j, g["x"]["labels"][j] if g["x"].get("labels") else f"{x:+}pp", fmt="@", bold=True)
             r += 1
             for i, y in enumerate(g["y"]["steps"]):
-                X_.put(r, 1, f"{y:+}pp", fmt="@", bold=True)
+                X_.put(r, 1, g["y"]["labels"][i] if g["y"].get("labels") else f"{y:+}pp", fmt="@", bold=True)
                 for j, cell in enumerate(g["cells"][i]):
                     X_.put(r, 2 + j, cell["value"], "formula", INR)
                 r += 1
@@ -577,7 +703,7 @@ def build(root, out):
     B = Sheet(ws, proto)
     B.title(f"{D['A1'].value.split(' - ')[0]} - Dashboard",
             "Every figure links into the model: change an input or the scenario switch and this page follows")
-    dcf = lambda k: f"=DCF!B{row_of(k)}"
+    dcf = lambda k: "=" + LOC[k]
     B.header(4, ["Value"], label="The call")
     call = [("Rating", dcf("rating"), "@", True), ("Target price (INR)", dcf("tgt"), INR, True),
             ("Current market price (INR)", dcf("cmp"), "#,##0.00", False),
@@ -593,15 +719,24 @@ def build(root, out):
     val = [("Perpetuity DCF value per share (INR)", dcf("vps"), INR), ("WACC", dcf("wacc"), "0.00%"),
            ("Terminal growth", dcf("g"), PCT), ("Terminal value as % of EV", dcf("tv_pct"), PCT),
            ("Enterprise value (INR Cr)", dcf("ev"), NUM), ("Equity value (INR Cr)", dcf("eq"), NUM)]
-    if "ronic" in REF:
+    if nav:
+        val = [("Mine-life value per share today (INR)", dcf("nav_vps"), VF), ("WACC", dcf("wacc"), "0.00%"),
+               ("Ore reserve (MT)", dcf("nav_reserve"), "#,##0"), ("Last year of mining", dcf("nav_end"), "0"),
+               ("Enterprise value (INR Cr)", dcf("nav_ev"), NUM), ("Equity value (INR Cr)", dcf("nav_eq"), NUM),
+               ("Ore price change being tested", "=Scenarios!B6", PCT)]
+    elif "ronic" in REF:
         val.insert(3, ("Return on new capital in perpetuity (RONIC)", dcf("ronic"), PCT))
     for k, (lab, f, fmt) in enumerate(val):
         B.label(13 + k, lab, 1)
         B.put(13 + k, 2, f, "link", fmt)
     top = 13 + len(val) + 1
     B.header(top, ["INR / share"], label="Value per share by method")
-    meth = [(f"{c.title()} case, perpetuity DCF", f"=Scenarios!C{first + i}") for i, c in enumerate(order)]
-    meth += [
+    kind_ = "mine-life value" if nav else "perpetuity DCF"
+    meth = [(f"{c.title()} case, {kind_}", f"=Scenarios!B{first + i}") for i, c in enumerate(order)]
+    if nav:
+        meth += [("Base case, perpetuity DCF (comparison)", f"=Scenarios!D{first}"), ("Current market price", dcf("cmp"))]
+    else:
+        meth += [
              ("DCF at the cross-check exit multiple", dcf("vps_x")),
              ("DCF at the alternative exit multiple", dcf("vps_alt")),
              ("Current market price", dcf("cmp"))]
@@ -610,7 +745,7 @@ def build(root, out):
         B.put(top + 1 + k, 2, f, "link", INR)
     m0, m1 = top + 1, top + len(meth)
     note_r = m1 + 1
-    ws.cell(note_r, 1, "Scenario values are recorded when each case is calculated; switch Scenarios!B4 to reproduce one.").font = \
+    ws.cell(note_r, 1, "Recorded per case; Scenarios!B4 reproduces each.").font = \
         Font(size=8, italic=True, color="FF595959")
 
     # financial summary to the right: last actual year and the first two forecast years
@@ -688,7 +823,7 @@ def build(root, out):
     # ---- order, model info ---------------------------------------------------------------------
     names = wb.sheetnames
     want = ["Dashboard", "Model info", "Summary", "Scenarios", "Drivers", "Income Statement", "Balance Sheet", "Cash Flow",
-            "Schedules", "WACC", "DCF", "Sensitivity", "Stress", "Checks"]
+            "Schedules", "WACC", "NAV", "DCF", "Sensitivity", "Stress", "Checks"]
     want = [n for n in want if n in names] + [n for n in names if n not in want]
     wb._sheets = [wb[n] for n in want]
     wb.active = 0
@@ -699,10 +834,13 @@ def build(root, out):
             "- Scenarios!B4 selects the case. The switched driver rows on Drivers are green links to it.",
             "- Dashboard shows the call; every cell links into the model. Sheets are protected without a password "
             "so formulas are not overwritten by accident: blue input cells stay editable.",
-            "- DCF discounts the free cash flow built from these statements; Sensitivity re-prices every cell.",
+            ("- NAV sets the target: the forecast cash flows, then the remaining ore mined until it runs out. DCF is a "
+             "comparison. Scenarios!B6 moves the ore price through revenue, levies, margin, tax and working capital."
+             if nav else
+             "- DCF discounts the free cash flow built from these statements; Sensitivity re-prices every cell."),
             "- Blue = input, black = formula, green = link to another sheet. Iterative calculation is on "
             "(interest on average debt is circular).",
-            f"- Scenarios '{'/'.join(order)}' were each built by financial-model and valued by model.py; "
+            f"- Scenarios '{'/'.join(order)}' were each built by financial-model and valued by {'nav.py' if nav else 'model.py'}; "
             "the Scenarios sheet checks this workbook against those values."]):
         info.cell(r + 1 + k, 1, t)
     # Failed checks with a known, sourced reason (data/exceptions.json) are listed, never hidden.
@@ -712,7 +850,8 @@ def build(root, out):
         r = info.max_row + 2
         info.cell(r, 1, "Explained check failures").font = Font(bold=True)
         for k, e in enumerate(exc):
-            info.cell(r + 1 + k, 1, f"- {e['status']}  {e['check']} ({e['period']}, INR {e['amount_cr']:,} Cr): "
+            amt = f", INR {e['amount_cr']:,} Cr" if e.get("amount_cr") is not None else ""
+            info.cell(r + 1 + k, 1, f"- {e['status']}  {e['check']} ({e['period']}{amt}): "
                                     f"{e['reason']} Moves the valuation: {'yes' if e.get('moves_valuation') else 'no'}. "
                                     f"Source: {e['source']}")
     wb.calculation.iterate = True
@@ -721,11 +860,31 @@ def build(root, out):
     wb.calculation.fullCalcOnLoad = True
     wb.save(out)
     return {"varying_rows": [lab for _, lab, _ in varying], "cases": order, "N": N, "root": root,
-            "read": {"value": f"DCF!B{row_of('vps')}", "exit": f"DCF!B{row_of('vps_x')}",
-                     "target": f"DCF!B{row_of('tgt')}", "rating": f"DCF!B{row_of('rating')}",
-                     "wacc": f"DCF!B{row_of('wacc')}", "tv_pct": f"DCF!B{row_of('tv_pct')}",
-                     "alt_exit": f"DCF!B{row_of('vps_alt')}", "diff": f"Scenarios!B{live_ref_row + 2}",
-                     "fcff1": "DCF!B14", "sens_centre": "Sensitivity!D11"}}
+            "nav": {"loc": LOC, "tail": TAIL_ROWS, "py": NV, "s3": S3["cases"],
+                    "reserve": {c: f"Scenarios!B{blocks[c]['reserve']}" for c in order}} if nav else None,
+            "read": {"value": VPS, "target": LOC["tgt"], "rating": LOC["rating"],
+                     "wacc": LOC["wacc"], "tv_pct": LOC["tv_pct"], "diff": f"Scenarios!B{live_ref_row + 2}",
+                     "fcff1": "DCF!B14", **({} if nav else {"exit": LOC["vps_x"], "alt_exit": LOC["vps_alt"]})}}
+
+
+NAV_PARTS = {"pv1": "forecast_years", "pv2": "remaining_mine_life", "pvw": "working_capital_recovered", "nd": "less_net_debt",
+             "lease": "less_leases", "nci": "less_minority_interest", "clos": "less_mine_closure", "inv": "other_investments",
+             "jv": "joint_venture"}
+NAV_TAIL = {"D": "tonnes", "F": "revenue", "G": "levies", "H": "opex", "I": "ebitda", "L": "depreciation", "M": "tax",
+            "J": "capex", "O": "change_in_nwc", "P": "fcff"}
+
+
+def _nav_compare(nv, case, v):
+    """Every line of the mine-life table and bridge, Excel against nav.py. Returns the widest gap in INR cr."""
+    py, loc, (a, _) = nv["py"]["cases"][case], nv["loc"], nv["tail"]
+    pairs = [(v[loc["nav_" + k]], py["bridge"][p]) for k, p in NAV_PARTS.items() if "nav_" + k in loc]
+    pairs += [(v[f"NAV!{c}{a + i}"], t[k]) for i, t in enumerate(py["tail"]) for c, k in NAV_TAIL.items()]
+    gap = max(abs(x - y) for x, y in pairs)
+    bad = [k for k in ("c1", "c2", "c3") if v[loc["nav_" + k]] != "OK"]
+    if gap > 0.01 or bad or round(v[loc["vps"]]) != nv["s3"][case]["intrinsic_value_per_share"] \
+            or (v[loc["tgt"]], v[loc["rating"]]) != (py["target"], py["rating"]):
+        raise SystemExit(f"{case}: mine-life sheet does not match nav.py: widest gap {gap}, failed checks {bad}")
+    return {"lines": len(pairs), "widest_gap_cr": gap}
 
 
 def _lo(args):
@@ -780,11 +939,40 @@ def recalc_and_verify(raw, out, info):
     rd = info["read"]
     lines, scalars = _line_refs(raw, info["N"])
     extra = [ref for refs in lines.values() for ref in refs] + list(scalars.values())
-    report = {}
-    for i, case in enumerate(info["cases"], 1):
-        res = _lo([raw, "--set", f"Scenarios!B4={i}", "--read", rd["value"], "--read", rd["target"],
+    nv = info.get("nav")
+    if nv:
+        a, b = nv["tail"]
+        extra += [x for k, x in nv["loc"].items() if k.startswith("nav_")] + [nv["loc"]["vps"]]
+        extra += [f"NAV!{c}{r}" for r in range(a, b + 1) for c in NAV_TAIL]
+    report, flex = {}, {}
+    from concurrent.futures import ThreadPoolExecutor
+
+    def run(job):
+        # its own copy: LibreOffice processes opening one file together lock each other out
+        k, sets, refs = job
+        mine = os.path.join(tmp, f"{k}.xlsx")
+        shutil.copyfile(raw, mine)
+        return _lo([mine] + [a for s in sets for a in ("--set", s)] + ["--read", rd["value"], "--read", rd["target"],
                    "--read", rd["rating"], "--read", rd["diff"], "--errors"]
-                  + [a for ref in extra for a in ("--read", ref)])
+                   + [a for ref in refs for a in ("--read", ref)])
+    jobs = [([f"Scenarios!B4={i}"], extra) for i in range(1, len(info["cases"]) + 1)]
+    # live cells that must land on a value nav.py worked out by rebuilding the whole model
+    tests = [(k, s, tol) for k, s, tol in (("price_up", "Scenarios!B6=0.1", 0.1), ("price_down", "Scenarios!B6=-0.1", 0.1),
+                                          ("reserve_high", f"{(nv or {}).get('reserve', {}).get('base')}=2300", 0.01))
+             if nv and k in nv["py"]["flexes"]]
+    jobs += [(["Scenarios!B4=1", s], []) for _, s, _ in tests]
+    n_cases = len(info["cases"])
+    import shutil
+    import tempfile
+    # beside the workbook, because LibreOffice runs in WSL and sees only the Windows drive
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(raw))) as tmp, ThreadPoolExecutor(3) as ex:
+        done = list(ex.map(run, [(k, *j) for k, j in enumerate(jobs)]))
+    for (k, _, tol), res in zip(tests, done[n_cases:]):
+        got, want = res["read"][rd["value"]], nv["py"]["flexes"][k]["value_per_share"]
+        flex[k] = {"excel": got, "python": want}
+        if res["errors"] or abs(got - want) > tol:
+            raise SystemExit(f"{k}: the live cell gives {got}, a rebuilt model gives {want}")
+    for case, res in zip(info["cases"], done):
         v = res["read"]
         report[case] = {"value": round(v[rd["value"]], 2), "target": v[rd["target"]], "rating": v[rd["rating"]],
                         "diff_vs_python": v[rd["diff"]], "errors": res["errors"], "passes": res["passes"],
@@ -792,13 +980,15 @@ def recalc_and_verify(raw, out, info):
                         "scalars": {k: v.get(ref) for k, ref in scalars.items()}}
         if res["errors"] or v[rd["diff"]] != 0:
             raise SystemExit(f"{case}: workbook does not reproduce the Python value: {report[case]}")
+        if nv:
+            report[case]["nav"] = _nav_compare(nv, case, v)
     _lo([raw, "--set", "Scenarios!B4=1", "--out", out])
     # recorded for the validation status: when the workbook last reproduced every case
     root = info.get("root")
     if root:
         from datetime import datetime
         json.dump({"run_at": datetime.now().isoformat(timespec="seconds"), "workbook": os.path.basename(out),
-                   "status": "PASS", "cases": report},
+                   "status": "PASS", "cases": report, **({"live_cell_tests": flex} if flex else {})},
                   open(os.path.join(root, "data", "workbook_check.json"), "w", encoding="utf-8"), indent=1)
     return report
 

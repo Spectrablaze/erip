@@ -19,7 +19,7 @@ table.bridge{width:auto}.tag{display:inline-block;font-size:11px;font-weight:700
 <h1>NMDC Ltd validation pack</h1>
 <p class="sub">NMDC &middot; call v1 SELL INR 55 &middot;
 cover 2026-12-29 &middot; net debt at 2026-03-31 &middot; actuals to Mar-26
-&middot; forecast Mar-27E to Mar-36E &middot; built 2027-01-02 20:18</p>
+&middot; forecast Mar-27E to Mar-36E &middot; built 2027-01-02 21:13</p>
 <p>This pack shows the working behind the published valuation so it can be checked without trusting it. Every number below is read
 from the pipeline's data files; only section 7 is written by hand. A model that ties is not thereby right: sections 2, 5 and 7 are
 where judgement enters, and they are shown as such.</p>
@@ -33,5 +33,4 @@ python skills/equity-research-report/scripts/nav.py --root reports/NMDC --sector
 python skills/equity-research-report/scripts/workbook/live_valuation.py --root reports/NMDC --out model.xlsx --recalc
 python skills/equity-research-report/scripts/validation_pack.py --root reports/NMDC
 python skills/equity-research-report/tests/run_tests.py</code></pre>
-<p>The mine-life step (nav.py) and the workbook and stress scripts that go with it are not yet in the public repository. The Excel model carries the same calculation as live formulas.</p>
 </main></body></html>

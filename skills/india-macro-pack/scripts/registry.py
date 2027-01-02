@@ -40,6 +40,7 @@ figures are labelled with both so a reader can never mistake which is meant.
 """
 from __future__ import annotations
 
+import re
 from datetime import date, datetime, timedelta
 
 # --------------------------------------------------------------- freshness policy
@@ -95,8 +96,11 @@ def weo_year_to_fy(weo_year: int) -> str:
 
 def horizon_years(today: date | None = None) -> list[int]:
     """The three calendar years a report struck today shows: prior actual, current,
-    next. Blueprint page 2 wants exactly this shape -- '2025A / 2026P / 2027P'."""
-    y = (today or date.today()).year
+    next. Blueprint page 2 wants exactly this shape -- '2025A / 2026P / 2027P'.
+
+    Keyed to the newest WEO edition, not to today's year: in January the newest edition
+    is still last October's, whose own-year figure is a projection, not an actual."""
+    y = int(expected_weo_vintage(today)[:4])
     return [y - 1, y, y + 1]
 
 
@@ -330,6 +334,16 @@ def days_old(period_iso: str | None) -> int | None:
         return (date.today() - date(int(s), 12, 31)).days
     except ValueError:
         return None
+
+
+def figure_age(rec: dict) -> int | None:
+    """Age of a stored figure. A WEO figure from the newest edition ages from that
+    edition: its prior-year column is current data, not a year-old observation.
+    WEO figures from an older edition, and everything else, age from the period."""
+    m = re.match(r"IMF WEO (\d{4}-\d{2})", rec.get("source") or "")
+    if rec.get("cls") == "weo" and m and m.group(1) >= expected_weo_vintage():
+        return days_old(m.group(1))
+    return days_old(rec.get("period") or rec.get("recorded"))
 
 
 if __name__ == "__main__":

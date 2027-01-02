@@ -124,7 +124,21 @@ def prior(block: dict, *names):
     if not ser:
         return None
     hits = last_valid(ser, 2)
-    return hits[0][1] if len(hits) == 2 else None
+    if len(hits) != 2:
+        return None
+    per = block.get("periods") or []
+    labels = [per[i] for i, _ in hits if i < len(per)]
+    # A missing year would average net worth across several years.
+    return hits[0][1] if _spaced(labels, 12) else None
+
+
+def _spaced(labels, months):
+    """True when consecutive period labels are exactly `months` apart (unreadable labels pass)."""
+    pm = [period_month(x) for x in labels]
+    if any(p is None for p in pm):
+        return True
+    k = [y * 12 + m for m, y in pm]
+    return all(b - a == months for a, b in zip(k, k[1:]))
 
 
 # --------------------------------------------------------------- scanning the raw file
@@ -172,6 +186,10 @@ def ttm(quarterly: dict, *names):
     # The four must be consecutive columns, or they are not a continuous year.
     if idx != list(range(idx[0], idx[0] + 4)):
         return None, None, len(hits)
+    # Adjacent columns are not enough: Screener drops quarters it does not hold, so Dec-20
+    # can sit beside Sep-25. The four must also be three months apart.
+    if not _spaced([per[i] for i in idx if i < len(per)], 3):
+        return None, None, 0
     end = per[idx[-1]] if idx[-1] < len(per) else None
     return sum(v for _, v in hits), end, 4
 
@@ -306,8 +324,20 @@ def ingest_one(entry: dict, manifest: dict, parse_screener, root: str | None,
         s, sp = tail(annual, "Sales", "Revenue", "Net Sales")
         e, _ = tail(annual, "Operating Profit", "EBITDA")
         p, _ = tail(annual, "Net profit", "Net Profit", "Profit after tax", "PAT")
+        if e is None:
+            # Some exports carry no operating profit line: rebuild it from the lines below it.
+            # Interest and other income may be blank because they are nil; the first two may not.
+            bits = [tail(annual, n) for n in ("Profit before tax", "Depreciation", "Interest", "Other Income")]
+            v = [x if per == sp else None for x, per in bits]
+            if v[0] is not None and v[1] is not None:
+                e = v[0] + v[1] + (v[2] or 0) - (v[3] or 0)
+                rec["warnings"].append("operating profit derived as profit before tax + depreciation + interest - other income"
+                                       + ("; interest is blank and taken as nil" if v[2] is None else ""))
         rec["window"] = {"kind": "FY", "end": sp or fy_end, "quarters": 0}
         rec["sales"], rec["ebitda"], rec["pat"] = s, e, p
+        if quarterly.get("periods") and not nq:
+            rec["warnings"].append("quarters are missing from the export, so a trailing year cannot be "
+                                   "built; the last full year is used instead")
         if nq:
             rec["warnings"].append(
                 f"only {nq} usable quarter(s) in the export — fell back to the last "

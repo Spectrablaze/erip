@@ -40,7 +40,7 @@ function bar_line_combo(d) {
 
   return out({
     grid: H.baseGrid({ top: 30, right: (line.length && !labelLine) ? 34 : 14, bottom: 4 }),
-    xAxis: H.catAxis(cats),
+    xAxis: H.catAxis(cats, tickEvery(d)),
     yAxis: [
       H.valAxis({
         show: dense,
@@ -54,7 +54,7 @@ function bar_line_combo(d) {
     ],
     series: [
       {
-        name: d.bar_label, type: "bar", yAxisIndex: 0, barMaxWidth: 26,
+        name: d.bar_label, type: "bar", yAxisIndex: 0, barMaxWidth: d.barWidth || 26,
         // ECharts SSR evaluates `formatter` callbacks but NOT function-valued
         // style properties: it serialises the function source into the SVG as
         // font-weight:(p) => ... , which is invalid CSS. Per-item styling has to
@@ -64,10 +64,12 @@ function bar_line_combo(d) {
           itemStyle: Object.assign(
             H.periodStyle(i === acc ? S.accent : S.navy, isFc(i), fcMode),
             { borderRadius: [2, 2, 0, 0] }),
-          label: { color: i === acc ? S.accent : S.inkSoft, fontWeight: i === acc ? 700 : 400 },
+          label: { color: d.barLabelInside ? "#fff" : i === acc ? S.accent : S.inkSoft,
+                   fontWeight: i === acc ? 700 : 400 },
         })),
+        // barLabelInside: for a chart whose line runs across the bar tops
         label: {
-          show: true, position: "top", distance: 3,
+          show: true, position: d.barLabelInside ? "insideTop" : "top", distance: d.barLabelInside ? 5 : 3,
           formatter: (p) => (keep.has(p.dataIndex) ? H.fmtNum(p.value, unit) : ""),
           fontSize: H.px(9.5), fontFamily: H.FONT,
         },
@@ -137,6 +139,10 @@ function bar_grouped(d) {
        series: names.map((k) => ({ name: k, values: d.series[k], unit: d.unit || "" })) });
 }
 
+/** tickEvery: n labels every nth category, for a long axis in a column chart. */
+const tickEvery = (d) => (d.tickEvery > 1
+  ? { axisLabel: Object.assign({ margin: 8, interval: d.tickEvery - 1 }, H.TYPE.axis) } : {});
+
 // ═══════════════════════════════════════════════ 3. line_multi (trend)
 function line_multi(d) {
   const names = Object.keys(d.series);
@@ -145,9 +151,11 @@ function line_multi(d) {
   const n = (d.x || []).length;
   const policy = d.labelPolicy || H.defaultPolicy(n);
   return out({
-    grid: H.baseGrid({ top: names.length > H.MAX_TAGGED_SERIES ? 34 : 30, bottom: 4, right: 24 }),
-    xAxis: H.catAxis(d.x),
+    grid: H.baseGrid({ top: names.length > H.MAX_TAGGED_SERIES ? 34 : 30, bottom: 4,
+                       right: d.endLabel === "right" ? 38 : 24 }),
+    xAxis: H.catAxis(d.x, tickEvery(d)),
     yAxis: H.valAxis({
+      min: d.yMin,
       axisLabel: Object.assign({ margin: 6, formatter: (v) => H.fmtNum(v, unit) }, H.TYPE.axis),
     }),
     series: names.map((k, si) => {
@@ -160,7 +168,10 @@ function line_multi(d) {
         itemStyle: { color: cols[si % cols.length] },
         // label only the final point of each line: the level the reader needs
         label: {
-          show: true, position: "top", distance: 4,
+          // endLabel: "right" puts the last value beside its line; a {series: position}
+          // map separates two lines that finish close together
+          show: true, position: typeof d.endLabel === "string" ? d.endLabel : (d.endLabel || {})[k] || "top",
+          distance: 4,
           formatter: (p) => (p.dataIndex === vals.length - 1 ? H.fmtNum(p.value, unit) : ""),
           fontSize: H.px(9.5), fontFamily: H.FONT, fontWeight: 700,
           color: cols[si % cols.length],
@@ -322,15 +333,15 @@ function football_field(d) {
   if (d.current_price !== undefined && d.current_price !== null) {
     marks.push({ xAxis: d.current_price,
       lineStyle: { color: S.ink, width: 2.0 },                 // the market, drawn boldly
-      label: { formatter: `CMP ${H.fmtNum(d.current_price, unit)}`, position: "insideStartTop",
-               distance: 4, fontSize: H.px(9.5), fontWeight: 700, color: S.ink,
+      label: { formatter: d.priceLabel || `CMP ${H.fmtNum(d.current_price, unit)}`,
+               position: "start", distance: 4, fontSize: H.px(9.5), fontWeight: 700, color: S.ink,
                fontFamily: H.FONT } });
   }
   if (d.target !== undefined && d.target !== null) {
     marks.push({ xAxis: d.target,
       lineStyle: { color: S.accent, width: 1.8, type: [5, 3] },
-      label: { formatter: `TP ${H.fmtNum(d.target, unit)}`, position: "insideEndBottom",
-               distance: 4, fontSize: H.px(9.5), fontWeight: 700, color: S.accent,
+      label: { formatter: d.targetLabel || `TP ${H.fmtNum(d.target, unit)}`,
+               position: "start", distance: 4, fontSize: H.px(9.5), fontWeight: 700, color: S.accent,
                fontFamily: H.FONT } });
   }
 
@@ -345,12 +356,14 @@ function football_field(d) {
       axisLabel: Object.assign({ margin: 8, width: 132, overflow: "break", lineHeight: 11,
                                  fontSize: H.px(9.4), color: S.ink }, H.TYPE.axis) }),
     series: [
-      { type: "bar", stack: "f", data: lo, itemStyle: { color: "transparent" }, silent: true },
+      // barGap -100%: the label series is its own stack and must sit on the bar, not beside it
+      { type: "bar", stack: "f", data: lo, itemStyle: { color: "transparent" }, silent: true, barGap: "-100%" },
       { type: "bar", stack: "f", barMaxWidth: 17,
         data: span.map((v, i) => ({ value: v,
+          label: { color: kindOf(ms[i]) === "market" ? S.ink : "#fff" },   // white fails on the pale bar
           itemStyle: { color: barColour(ms[i]), borderRadius: 2 } })),
         label: { show: true, position: "insideLeft", distance: 4,
-          formatter: (p) => H.fmtNum(ms[p.dataIndex].low, unit),
+          formatter: (p) => ms[p.dataIndex].lowLabel || H.fmtNum(ms[p.dataIndex].low, unit),
           fontSize: H.px(9), color: "#fff", fontWeight: 600, fontFamily: H.FONT },
         markLine: marks.length ? { silent: true, symbol: "none", data: marks } : undefined },
       { type: "scatter", data: mids, symbolSize: 8, symbol: "diamond",
@@ -375,32 +388,34 @@ function tornado(d) {
   const unit = d.unit || "";
   return out({
     grid: H.baseGrid({ top: 24, left: 4, right: 22, bottom: 4 }),
-    xAxis: H.valAxis({ axisLabel: Object.assign({ margin: 6,
+    xAxis: H.valAxis({ min: d.xMin, axisLabel: Object.assign({ margin: 6,
       formatter: (v) => H.fmtNum(v, unit) }, H.TYPE.axis) }),
     yAxis: H.catAxis(items.map((i) => i.label), { axisLine: { show: false },
-      axisLabel: Object.assign({ margin: 8, width: 104, overflow: "break", lineHeight: 11 }, H.TYPE.axis) }),
+      axisLabel: Object.assign({ margin: 8, width: d.labelWidth || 104, overflow: "break", lineHeight: 11 }, H.TYPE.axis) }),
     series: [
       { type: "bar", stack: "t", data: items.map((i) => i.lo),
-        itemStyle: { color: "transparent" }, silent: true },
+        itemStyle: { color: "transparent" }, silent: true, barGap: "-100%",
+        // outside the bar, so a narrow swing keeps a readable label; none where
+        // the driver only moves the value one way and this end is the base
+        label: { show: true, position: "insideRight", distance: 4,
+          formatter: (p) => (items[p.dataIndex].lo < base ? H.fmtNum(items[p.dataIndex].lo, unit) : ""),
+          fontSize: H.px(8.5), color: S.inkSoft, fontFamily: H.FONT } },
       // Split at the base so downside and upside carry the house negative and
       // positive treatment, the same convention the waterfall uses.
       { type: "bar", stack: "t", data: items.map((i) => Math.max(0, Math.min(base, i.hi) - i.lo)),
-        barMaxWidth: 15, itemStyle: { color: S.neg },
-        label: { show: true, position: "insideLeft", distance: 4,
-          formatter: (p) => H.fmtNum(items[p.dataIndex].lo, unit),
-          fontSize: H.px(8.5), color: "#fff", fontFamily: H.FONT } },
+        barMaxWidth: 15, itemStyle: { color: S.neg } },
       { type: "bar", stack: "t", data: items.map((i) => Math.max(0, i.hi - Math.max(base, i.lo))),
         barMaxWidth: 15,
         itemStyle: { color: S.pos, borderRadius: [0, 2, 2, 0] },
         markLine: { silent: true, symbol: "none",
           data: [{ xAxis: base, lineStyle: { color: S.ink, width: 1.3 },
-            label: { formatter: `Base ${H.fmtNum(base, unit)}`, position: "start", distance: 6,
+            label: { formatter: `Base ${H.fmtNum(base, unit)}`, position: "end", distance: 4,
                      rotate: 0, fontSize: H.px(9), fontWeight: 700, color: S.ink,
                      fontFamily: H.FONT, align: "center", verticalAlign: "bottom" } }] } },
       { type: "bar", stack: "t2", data: items.map((i) => i.hi), itemStyle: { color: "transparent" },
         silent: true, barMaxWidth: 15,
         label: { show: true, position: "right", distance: 3,
-          formatter: (p) => H.fmtNum(items[p.dataIndex].hi, unit),
+          formatter: (p) => (items[p.dataIndex].hi > base ? H.fmtNum(items[p.dataIndex].hi, unit) : ""),
           fontSize: H.px(8.5), color: S.inkSoft, fontFamily: H.FONT } },
     ],
   }, { archetype: "tornado", n: items.length,
@@ -429,7 +444,8 @@ function scatter_peers(d) {
         itemStyle: { color: p.label === hl ? S.accent : S.blue,
                      borderColor: "#fff", borderWidth: 1 },
         symbolSize: p.label === hl ? 13 : 8,
-        label: { color: p.label === hl ? S.accent : S.inkSoft,
+        label: { position: (d.labelPos || {})[p.label] || "right",
+                 color: p.label === hl ? S.accent : S.inkSoft,
                  fontWeight: p.label === hl ? 700 : 400 },
       })),
       // keep point labels inside the canvas near the right edge
@@ -454,16 +470,17 @@ function indexed_performance(d) {
   }
   const cols = [S.accent, S.navy, S.blue, S.blueLt];
   return out({
-    grid: H.baseGrid({ top: 26, bottom: 4, right: 30 }),
+    // containLabel ignores end labels, so reserve the width of the longest name
+    grid: H.baseGrid({ top: 26, bottom: 4, right: Math.max(30, Math.max(...names.map((k) => k.length + 4)) * 6 + 8) }),
     xAxis: H.catAxis(d.dates, { axisLabel: Object.assign({ margin: 8, interval: "auto" }, H.TYPE.axis) }),
-    yAxis: H.valAxis({ axisLabel: Object.assign({ margin: 6 }, H.TYPE.axis) }),
+    yAxis: H.valAxis({ min: d.yMin, axisLabel: Object.assign({ margin: 6 }, H.TYPE.axis) }),
     series: names.map((k, i) => ({
       name: k, type: "line", data: d.series[k], symbol: "none", smooth: false,
       lineStyle: { color: cols[i % cols.length], width: i === 0 ? 1.8 : 1.2 },
       endLabel: { show: true, formatter: (p) => `${k} ${Math.round(p.value)}`,
         fontSize: H.px(9), color: cols[i % cols.length], fontFamily: H.FONT, fontWeight: 700 },
       markLine: i === 0 ? { silent: true, symbol: "none",
-        data: [{ yAxis: 100, lineStyle: { color: S.rule, type: [4, 4] } }] } : undefined,
+        data: [{ yAxis: 100, label: { show: false }, lineStyle: { color: S.rule, type: [4, 4] } }] } : undefined,
     })),
   }, { archetype: "indexed_performance", n: (d.dates || []).length,
        series: names.map((k) => ({ name: k, values: d.series[k], unit: "" })) });

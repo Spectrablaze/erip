@@ -573,6 +573,20 @@ def _fm_bridge(A: dict, n: int, own_rows: list, own_fcff: list, tax: float):
 
 
 # ------------------------------------------------------------------ DCF
+def house_call(now, ke, dps, cmp_, tp):
+    """Value today -> target and rating. The only place the house bands are applied."""
+    h = float(tp.get("horizon_months", 12)) / 12
+    fwd = now * (1 + ke) ** h - dps * h
+    rnd = float(tp.get("round", 5))
+    tgt = round(fwd / rnd) * rnd
+    ups = tgt / float(cmp_) - 1
+    buy, sell = float(tp.get("buy_above", 15)) / 100, -abs(float(tp.get("sell_below", 10))) / 100
+    return {"horizon_months": h * 12, "value_now": now, "cost_of_equity": ke, "dps_next12": dps,
+            "forward_value": fwd, "target": tgt, "upside": ups,
+            "rating": "BUY" if ups > buy else ("SELL" if ups < sell else "HOLD"),
+            "buy_above": buy, "sell_below": sell, "round": rnd}
+
+
 def dcf(R: dict, A: dict) -> dict:
     """FCFF DCF. `A` (assumptions) must supply:
      rf, erp, beta, cost_of_debt, tax_rate, target_debt_weight,
@@ -852,7 +866,12 @@ def dcf(R: dict, A: dict) -> dict:
     #   round, buy_above, sell_below (percent) the house rating bands
     tp = A.get("target_policy") or {}
     target = None
-    if tp and vps is not None and cmp_:
+    if tp.get("method") == "nav":
+        # The approved primary method is the mine-life NAV, which nav.py computes from the
+        # three-statement runs. The perpetuity value above must never be published as the target.
+        target = None
+        derived.append("target_policy method is nav: no target from this DCF; run nav.py")
+    elif tp and vps is not None and cmp_:
         h = float(tp.get("horizon_months", 12)) / 12
         method = tp.get("method", "dcf")
         tx = float(tp.get("exit_multiple") or exit_mult or 0)
@@ -863,12 +882,7 @@ def dcf(R: dict, A: dict) -> dict:
         dps = 0.0
         if br_.get("dividends") and br_.get("shares") and br_["shares"][0]:
             dps = float(br_["dividends"][0]) / float(br_["shares"][0])
-        fwd = now * (1 + ke) ** h - dps * h
-        rnd = float(tp.get("round", 5))
-        tgt = round(fwd / rnd) * rnd
-        ups = tgt / float(cmp_) - 1
-        buy, sell = float(tp.get("buy_above", 15)) / 100, -abs(float(tp.get("sell_below", 10))) / 100
-        rating = "BUY" if ups > buy else ("SELL" if ups < sell else "HOLD")
+        call = house_call(now, ke, dps, cmp_, tp)
         # what perpetual growth an exit multiple implies at the funded terminal economics
         implied_g = None
         if tx and ronic:
@@ -879,9 +893,7 @@ def dcf(R: dict, A: dict) -> dict:
                     mid_ = (lo + hi) / 2
                     lo, hi = (mid_, hi) if f(mid_) < want else (lo, mid_)
                 implied_g = lo
-        target = {"method": method, "horizon_months": h * 12, "value_now": now, "cost_of_equity": ke,
-                  "dps_next12": dps, "forward_value": fwd, "target": tgt, "upside": ups, "rating": rating,
-                  "buy_above": buy, "sell_below": sell, "round": rnd,
+        target = {"method": method, **call,
                   "exit_multiple": tx or None, "value_at_exit_multiple": val_x,
                   "exit_implied_growth_at_ronic": implied_g,
                   "exit_reachable_at_ronic": (implied_g is not None) if (tx and ronic) else None}

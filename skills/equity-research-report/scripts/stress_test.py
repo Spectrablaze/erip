@@ -147,6 +147,27 @@ def main():
     strat = strat if os.path.exists(strat) else None
     th = spec.get("thresholds", {})
     committed = spec.get("committed_capex_years")
+    if (A.get("target_policy") or {}).get("method") == "nav":      # mine life: physical shocks, see stress_nav.py
+        from stress_nav import run_nav
+        base, cases, grid, reverse, viol = run_nav(root, a.sector, spec, A, strat, metrics, a.skip_grid)
+        show = lambda nm, r: print(f"  {nm[:58]:58} INR {r['value_per_share']:>6} {r['rating']:5} ND/EBITDA {r['peak_nd_ebitda']:>6}x "
+                                   f"cover {r['min_interest_cover']}x  {'; '.join(r['breaches']) or 'no breach'}")
+        show("base", base)
+        for c in cases:
+            show(c["name"], c)
+        for row, y in zip(grid["cells"] if grid else [], grid["y"]["steps"] if grid else []):
+            print(f"  grid {y:>7}: " + "  ".join(f"{c['value']:>6}/{c['peak_nd_ebitda']:+.2f}x {c['rating']}" for c in row))
+        for r in reverse:
+            show(f"reverse {r['label']}: {r['result']}", r["at_shock"])
+        for v_ in viol:
+            print("  INVARIANT VIOLATION:", v_)
+        json.dump({"run_at": datetime.now().isoformat(timespec="seconds"), "method": "nav", "thresholds": th, "base": base,
+                   "invariant_violations": viol, "cases": cases, "grid": grid, "reverse": reverse,
+                   "_note": "Each run rebuilds the three-statement model and values it with nav.value. Thresholds are "
+                            "reference levels with sources, not disclosed covenants."},
+                  open(os.path.join(root, "data", "stress.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        print("-> data/stress.json")
+        return
     F = json.load(open(os.path.join(root, "data", "financials.json"), encoding="utf-8"))
     base_sales = [x for x in F["annual"]["Sales"] if x is not None][-1]
 

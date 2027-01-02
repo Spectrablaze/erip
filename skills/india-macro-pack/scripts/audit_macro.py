@@ -59,7 +59,7 @@ def main():
         r = figures[k]
         cls = r.get("cls") or ""
         period = r.get("period") or r.get("recorded")
-        age = R.days_old(period)
+        age = R.figure_age(r)
         known = cls in R.FRESHNESS_DAYS
         limit = R.effective_limit(cls, r.get("lag")) if known else KB_BLANKET_DAYS
         status, why = "ok", ""

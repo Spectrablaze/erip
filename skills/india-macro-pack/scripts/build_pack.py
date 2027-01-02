@@ -82,7 +82,7 @@ def check_figure(rec, allow_stale):
     if not period:
         bad.append("no observation period (which month/quarter/year is this?)")
     else:
-        age = R.days_old(period)
+        age = R.figure_age(rec)
         limit = R.effective_limit(rec.get("cls", "monthly"), rec.get("lag"))
         if age is None:
             bad.append(f"unparseable period {period!r}")
@@ -225,7 +225,7 @@ def merge(raw, manual_figs, root, allow_stale):
         if ok:
             rec = dict(rec)
             if allow_stale:
-                age = R.days_old(rec.get("period"))
+                age = R.figure_age(rec)
                 limit = R.effective_limit(rec.get("cls", "monthly"), rec.get("lag"))
                 if age is not None and age > limit:
                     rec["stale_override"] = f"{age}d old vs {limit}d limit"
@@ -447,7 +447,7 @@ def render_pack(kb, accepted, refused, carried, raw, years, ticker):
           "| Key | Value | Period | Age | Method | Source |", "|---|---|---|---|---|---|"]
     for k in sorted(kb["figures"]):
         r = kb["figures"][k]
-        age = R.days_old(r.get("period"))
+        age = R.figure_age(r)
         limit = R.effective_limit(r.get("cls", ""), r.get("lag"))
         flag = ""
         if age is not None and age > limit:

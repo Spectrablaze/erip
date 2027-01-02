@@ -925,6 +925,14 @@ Two rules that are easy to get wrong:
 2. **Size to the column.** Cover sidebar `w=2.4,h=1.7`; half of a `.split`
    `w=3.5,h=2.4`; a third of `.cols-3` `w=2.6,h=2.0`; full width `w=7.0,h=2.8`.
 
+Label options in `erip/archetypes.js`, for charts the defaults leave crowded: `endLabel`
+("right", or a {series: position} map) and `yMin` on `line_multi`; `tickEvery` on long axes;
+`barLabelInside`, `barWidth` and `labelPolicy` on `bar_line_combo`; `labelWidth` and `xMin` on
+`tornado`; `priceLabel`, `targetLabel` and a per-method `lowLabel` on `football_field`; `labelPos`
+on `scatter_peers`. Say in the source line when an axis does not start at zero. For a mine-life
+NAV, chart each year's present value: undiscounted, the closing year's working capital dwarfs the
+rest. `reports/NMDC/scripts/make_charts.py` and `chart_preview.py` are the worked example.
+
 ## Phase 6 — Write the report
 
 Create `reports/<T>/report.html`, one `<section class="page">` per blueprint row. Copy
@@ -1151,6 +1159,12 @@ python3 <skill>/scripts/stress_test.py --root reports/<T> --sector "<sector>"   
   These checks found a real ingest bug: per-value percent/fraction detection read a 0.36%
   growth year as 36%. `ingest._rate` now judges a whole path at once.
 
+**Mine-life (NAV) companies.** When `target_policy.method` is `nav`, `stress_test.py` hands over to
+`stress_nav.py`: shocks are physical (price, tonnes, unit cost, capex in rupees), the report supplies
+`physical(ops)` in the module named by `build_module` in stress_spec.json, and each run is valued with
+`nav.value`. A case with `reconcile` must equal the nav.json flex it repeats. Example: NMDC.
+The report page is written per report (NMDC: `sections/s09_z_stress.py`).
+
 `stress_section.py` renders the report page from stress.json using the report's own helpers.
 The workbook gets a recorded Stress sheet, and the site gets a stress table.
 `validate_report.py` fails a report whose stress run is older than its model or shows an
@@ -1266,6 +1280,10 @@ Python and Excel must agree on every line to 0.01, not only on the headline. Two
 JSW at a 0.05 gap: `build_model.py` rounded driver rows to 6 decimals and the bridge to 4,
 so the workbook rebuilt from rounded drivers while Python ran on full ones. Both now write full
 precision, and the gap is 3e-11.
+
+For a mine-life company (`target_policy.method` "nav") `showcase_data.py` and the pack switch to nav.py's value on
+their own: the page's sliders become discount rate, price growth after the forecast and reserve, and the perpetuity
+DCF is shown as the cross-check.
 
 Publish the pack beside the site: copy it to `erip/docs/validation/<T>.html` and add
 `"validation_pack": "validation/<T>.html"` to `links.json`, which adds the button on the page.

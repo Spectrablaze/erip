@@ -22,6 +22,9 @@ that come from closed-form arithmetic, not from the engine being tested:
   Live prices (live_prices.mark, no network)
    13  a mark adds dividends and compares with the benchmark; it is refused after a split, on a different
        share basis, or when stock and benchmark dates differ
+  Mine-life NAV (nav.py)
+   14-16  a finite annuity in closed form; ore, capital and tax reconcile over the mine life; the
+       perpetuity value is never published as the target when the approved method is NAV
   End to end
    10  the synthetic company's value per share matches tests/expected.json (a golden file: catches
        any change in behaviour; regenerate it deliberately with --update-golden)
@@ -291,6 +294,27 @@ def test_live_marks():
     check("13 live marks: dividends in, unlike-for-like refused", ok, f"relative {r['relative']:+.1f}pp")
 
 
+def test_nav():
+    import nav
+    # 14: level output, no inflation, no assets, tax or working capital -> an annuity plus a part year
+    a = {"revenue": 100.0, "ebitda": 40.0, "capex": 0.0, "asset_pool": 0.0, "tax": 0.0, "trade_nwc": 0.0}
+    rows, _, _ = nav.run_out(a, 10.0, 50.0, 0.4, 75.0, 0.0, 0.0)
+    w, got = 0.1, sum(r["fcff"] / 1.1 ** r["k"] for r in rows)
+    want = 40 * (1 - 1.1 ** -7) / w + 20 / 1.1 ** 8
+    check("14 mine-life value = closed-form annuity", len(rows) == 8 and close(got, want), f"{got:.6f} vs {want:.6f}")
+    # 15: tonnes, asset write-off and tax over the whole life reconcile to totals worked out by hand
+    b = {"revenue": 100.0, "ebitda": 40.0, "capex": 5.0, "asset_pool": 60.0, "tax": 0.25, "trade_nwc": 30.0}
+    rows, nwc, pool = nav.run_out(b, 10.0, 50.0, 0.4, 100.0, 0.0, 0.0)
+    ok = (close(sum(r["tonnes"] for r in rows), 100) and close(pool, 0) and close(nwc, 30)
+          and close(sum(r["tax"] for r in rows), 0.25 * (400 - 60 - 50))
+          and close(sum(r["fcff"] for r in rows), 400 - 72.5 - 50))
+    lo = sum(r["fcff"] for r in nav.run_out(b, 10.0, 50.0, 0.4, 100.0, 0.0, 0.03)[0])
+    check("15 ore, capital and tax all reconcile; cost inflation lowers value", ok and lo < 277.5)
+    # 16: a NAV policy must never publish the perpetuity value as the target
+    R, A = base_inputs([100.0] * 3, [50.0] * 3, target_policy={"method": "nav"})
+    check("16 no target from the DCF when the method is NAV", model.dcf(R, A)["target"] is None)
+
+
 def main():
     update = "--update-golden" in sys.argv
     print("ERIP engine tests (synthetic data only)")
@@ -298,6 +322,7 @@ def main():
     test_rate_parsing()
     test_dead_flex()
     test_live_marks()
+    test_nav()
     with tempfile.TemporaryDirectory() as td:
         ts, m = run_synthetic(td)
     test_three_statement(ts)
