@@ -1,0 +1,67 @@
+{
+ "integrity": {
+  "blocking_checks": 27,
+  "blocking_pass": 27,
+  "tolerance_cr": 0.09702311084474029
+ },
+ "history": {
+  "screener_vs_ar_differences": 0,
+  "worst_cfo_gap_pct": 79.6
+ },
+ "excel": {
+  "numbers_compared": 796,
+  "largest_difference": 0.0017550000000028376,
+  "pass": true,
+  "run_at": "2027-01-02T20:00:47"
+ },
+ "valuation": {
+  "value_per_share": 53.37473293955729
+ },
+ "assumptions": {
+  "assumptions": 45,
+  "without_citation": [
+   "forecast_years",
+   "gross_margin",
+   "new_customers",
+   "customer_retention",
+   "sga_pct_sales",
+   "rnd_pct_sales",
+   "sales_marketing_pct",
+   "amortisation",
+   "debt_growth"
+  ],
+  "accounting_scope": {
+   "N/A": 23,
+   "UNSTATED": 23,
+   "CONSOLIDATED": 8,
+   "BOTH_ON_PAGE": 1
+  },
+  "evidence_types": {
+   "DERIVED": 13,
+   "REPORTED": 32,
+   "GUIDANCE": 6,
+   "THIRD_PARTY_FORECAST": 1,
+   "MARKET": 2,
+   "ANALYST": 1
+  }
+ },
+ "stress": {
+  "cases": 8,
+  "invariant_violations": 0
+ },
+ "limitations": [
+  "Ore price",
+  "List price against reported price",
+  "Reserves and mine plan",
+  "Lease renewal",
+  "Expansion spending",
+  "Karnataka mineral tax",
+  "Joint venture",
+  "Dues from state steel plants",
+  "Depreciation",
+  "Management record",
+  "Promoter pledge",
+  "Independence"
+ ],
+ "built_at": "2027-01-02T20:18:38"
+}

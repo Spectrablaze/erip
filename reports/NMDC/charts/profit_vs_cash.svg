@@ -1,0 +1,87 @@
+<svg preserveAspectRatio="xMidYMid meet" width="329" height="230" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 329 230">
+<rect width="329" height="230" x="0" y="0" fill="none"></rect>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:700;" xml:space="preserve" y="5" transform="translate(0 2)" fill="#0b3d62">Net profit (INR Cr)</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:700;" xml:space="preserve" y="5" transform="translate(240.3 2)" fill="#1173a8">Operating cash flow</text>
+<path d="M40.8 208.5L291 208.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr11-cls-49"></path>
+<path d="M40.8 172.5L291 172.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr11-cls-49"></path>
+<path d="M40.8 137.5L291 137.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr11-cls-49"></path>
+<path d="M40.8 101.5L291 101.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr11-cls-49"></path>
+<path d="M40.8 65.5L291 65.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr11-cls-49"></path>
+<path d="M40.8 30.5L291 30.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr11-cls-49"></path>
+<path d="M40.8 208.5L291 208.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-linecap="round" class="zr11-cls-49"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(34.8 208)" fill="#5b6875">0</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(34.8 172.4)" fill="#5b6875">2,000</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(34.8 136.8)" fill="#5b6875">4,000</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(34.8 101.2)" fill="#5b6875">6,000</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(34.8 65.6)" fill="#5b6875">8,000</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(34.8 30)" fill="#5b6875">10,000</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(53.31 216)" fill="#5b6875">FY17</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(78.33 216)" fill="#5b6875">FY18</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(103.35 216)" fill="#5b6875">FY19</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(128.37 216)" fill="#5b6875">FY20</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(153.39 216)" fill="#5b6875">FY21</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(178.41 216)" fill="#5b6875">FY22</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(203.43 216)" fill="#5b6875">FY23</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(228.45 216)" fill="#5b6875">FY24</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(253.47 216)" fill="#5b6875">FY25</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(278.49 216)" fill="#5b6875">FY26</text>
+<g clip-path="url(#zr11-c0)">
+<path d="M53.3 162.7L78.3 140.2L103.3 125.8L128.4 144.4L153.4 96.3L178.4 40.2L203.4 108.3L228.4 108.8L253.5 91.7L278.5 75.4" fill="none" pointer-events="visible" stroke="#0b3d62" stroke-width="1.6" stroke-linejoin="bevel" class="zr11-cls-51"></path>
+</g>
+<g clip-path="url(#zr11-c1)">
+<path d="M53.3 170.5L78.3 147.9L103.3 136.8L128.4 170.2L153.4 78.7L178.4 84.4L203.4 175.3L228.4 76.4L253.5 174.3L278.5 119.1" fill="none" pointer-events="visible" stroke="#1173a8" stroke-width="1.6" stroke-linejoin="bevel" class="zr11-cls-51"></path>
+</g>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,53.31,162.7168)" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr11-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,78.33,140.2176)" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr11-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,103.35,125.7996)" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr11-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,128.37,144.4006)" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr11-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,153.39,96.2694)" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="4" ecmeta_ssr_type="chart" class="zr11-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,178.41,40.1816)" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="5" ecmeta_ssr_type="chart" class="zr11-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,203.43,108.2666)" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="6" ecmeta_ssr_type="chart" class="zr11-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,228.45,108.8362)" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="7" ecmeta_ssr_type="chart" class="zr11-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,253.47,91.7482)" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="8" ecmeta_ssr_type="chart" class="zr11-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,278.49,75.39)" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="9" ecmeta_ssr_type="chart" class="zr11-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,53.31,170.4598)" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr11-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,78.33,147.9072)" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr11-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,103.35,136.7644)" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr11-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,128.37,170.1572)" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr11-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,153.39,78.6652)" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="4" ecmeta_ssr_type="chart" class="zr11-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,178.41,84.4324)" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="5" ecmeta_ssr_type="chart" class="zr11-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,203.43,175.2836)" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="6" ecmeta_ssr_type="chart" class="zr11-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,228.45,76.3868)" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="7" ecmeta_ssr_type="chart" class="zr11-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,253.47,174.2868)" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="8" ecmeta_ssr_type="chart" class="zr11-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(1.8,0,0,1.8,278.49,119.0712)" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="9" ecmeta_ssr_type="chart" class="zr11-cls-53"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:700;" transform="translate(284.29 75.39)" fill="#0b3d62">7,450</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:700;" transform="translate(284.29 119.0712)" fill="#1173a8">4,996</text>
+<defs >
+<clipPath id="zr11-c0">
+<path d="M40 29.2l253 0l0 179.6l-253 0Z" fill="#000" class="zr11-cls-50"></path>
+</clipPath>
+<clipPath id="zr11-c1">
+<path d="M40 29.2l253 0l0 179.6l-253 0Z" fill="#000" class="zr11-cls-50"></path>
+</clipPath>
+</defs>
+<style ><![CDATA[
+.zr11-cls-49:hover {
+pointer-events:none;
+}
+.zr11-cls-50:hover {
+cursor:pointer;
+fill:rgba(0,0,0,1);
+}
+.zr11-cls-51:hover {
+cursor:pointer;
+}
+.zr11-cls-52:hover {
+cursor:pointer;
+fill:rgba(12,67,107,1);
+}
+.zr11-cls-53:hover {
+cursor:pointer;
+fill:rgba(18,126,184,1);
+}
+
+]]>
+
+</style>
+</svg>

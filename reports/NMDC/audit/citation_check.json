@@ -1,0 +1,628 @@
+{
+ "run_at": "2027-01-02T20:18:09",
+ "records": 55,
+ "counts": {
+  "DERIVED": 13,
+  "VERIFIED": 32,
+  "EXTERNAL": 10
+ },
+ "accounting_scope": {
+  "N/A": 23,
+  "UNSTATED": 23,
+  "CONSOLIDATED": 8,
+  "BOTH_ON_PAGE": 1
+ },
+ "standalone_figures": [],
+ "evidence_types": {
+  "DERIVED": 13,
+  "REPORTED": 32,
+  "GUIDANCE": 6,
+  "THIRD_PARTY_FORECAST": 1,
+  "MARKET": 2,
+  "ANALYST": 1
+ },
+ "strongest_support": {
+  "revenue_growth": "DERIVED",
+  "production_volume": "REPORTED",
+  "iron_ore_sales_volume": "REPORTED",
+  "reference_price": "REPORTED",
+  "realisation_spread": "DERIVED",
+  "levies_pct_realisation": "REPORTED",
+  "cost_curve_position": "REPORTED",
+  "volume": "GUIDANCE",
+  "price": "DERIVED",
+  "ebitda_margin": "REPORTED",
+  "segment_margin": "REPORTED",
+  "ebit_margin": "DERIVED",
+  "capex_pct_sales": "REPORTED",
+  "segment_capex_intensity": "GUIDANCE",
+  "dep_pct_sales": "REPORTED",
+  "dso": "REPORTED",
+  "dio": "REPORTED",
+  "dpo": "REPORTED",
+  "segment_wc_days": "DERIVED",
+  "nwc_pct_sales": "DERIVED",
+  "effective_tax_rate": "REPORTED",
+  "interest_rate": "MARKET",
+  "terminal_growth": "DERIVED",
+  "terminal_ronic": "DERIVED",
+  "risk_free_rate": "MARKET",
+  "equity_risk_premium": "ANALYST",
+  "beta": "REPORTED",
+  "target_debt_weight": "REPORTED",
+  "net_debt": "REPORTED",
+  "lease_liabilities": "REPORTED",
+  "minority_interest": "REPORTED",
+  "shares_out": "REPORTED",
+  "current_price": "REPORTED",
+  "volume_growth": "DERIVED",
+  "pricing_growth": "DERIVED",
+  "employee_cost": "REPORTED"
+ },
+ "forward_support": {
+  "production_volume": "GUIDANCE",
+  "reference_price": "THIRD_PARTY_FORECAST",
+  "volume": "GUIDANCE",
+  "capex_pct_sales": "GUIDANCE",
+  "segment_capex_intensity": "GUIDANCE"
+ },
+ "forward_view_on_aspiration": [],
+ "rests_on_aspiration": [],
+ "rests_on_guidance": [
+  "segment_capex_intensity",
+  "volume"
+ ],
+ "status": "PASS",
+ "rows": [
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "Revenue CAGR 22.0% over 3 years and 15.9% over 5 years, both lifted by coil trading in FY26",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "revenue_growth",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "kb/concall/pages/page_0015.md",
+   "page": 16,
+   "quote": "we'll have a CTO of around 58.8",
+   "grade": "VERIFIED",
+   "found": "kb/concall/pages/page_0015.md",
+   "assumption": "production_volume",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/concall/pages/page_0004.md",
+   "page": 5,
+   "quote": "NMDC as around 58.5 million ton",
+   "grade": "VERIFIED",
+   "found": "kb/concall/pages/page_0004.md",
+   "assumption": "production_volume",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/concall/pages/page_0007.md",
+   "page": 8,
+   "quote": "the capacity of course will increase to around 40 million ton immediately once it is done from the present 28 to 30",
+   "grade": "VERIFIED",
+   "found": "kb/concall/pages/page_0007.md",
+   "assumption": "production_volume",
+   "type": "GUIDANCE",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/concall/pages/page_0010.md",
+   "page": 11,
+   "quote": "Karnataka sector will stabilize at 17 million ton",
+   "grade": "VERIFIED",
+   "found": "kb/concall/pages/page_0010.md",
+   "assumption": "production_volume",
+   "type": "GUIDANCE",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "external: SteelOrbis, December 2026, https://www.steelorbis.com/steel-news/latest-news/indias-nmdc-limited-sees-iron-ore-output-rise-20-percent-in-november-2026",
+   "page": null,
+   "quote": "Production of 6.01 million mt in November 2026, a rise of 20 percent",
+   "grade": "EXTERNAL",
+   "why": null,
+   "assumption": "production_volume",
+   "type": "REPORTED",
+   "scope": "N/A"
+  },
+  {
+   "source": "kb/investor_presentation/pages/page_0006.md",
+   "page": 7,
+   "quote": "| Iron Ore Sales (LT) | 222.13 | 222.33",
+   "grade": "VERIFIED",
+   "found": "kb/investor_presentation/pages/page_0006.md",
+   "assumption": "iron_ore_sales_volume",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "Second-half FY26 sales of 28.0 MT, from the quarterly trend in the November 2026 deck, pdf page 11",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "iron_ore_sales_volume",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "kb/investor_presentation/pages/page_0006.md",
+   "page": 7,
+   "quote": "| Average Domestic Realization (Rs./T) | 5,520 | 5,170",
+   "grade": "VERIFIED",
+   "found": "kb/investor_presentation/pages/page_0006.md",
+   "assumption": "reference_price",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "external: S&P Global via SteelOrbis, December 2026, steelorbis.com",
+   "page": null,
+   "quote": "61% Fe CFR price is forecast to decline from $99.1/dmt in 2026 to $91.1/dmt in 2027 and $85.1/dmt in 2028",
+   "grade": "EXTERNAL",
+   "why": null,
+   "assumption": "reference_price",
+   "type": "THIRD_PARTY_FORECAST",
+   "scope": "N/A"
+  },
+  {
+   "source": "external: Fitch via SXCoal, December 2026, en.sxcoal.com",
+   "page": null,
+   "quote": "$100/t in 2026 and $90/t in 2027 ... $80/t for 2028 and $75/t for 2029",
+   "grade": "EXTERNAL",
+   "why": null,
+   "assumption": "reference_price",
+   "type": "REPORTED",
+   "scope": "N/A"
+  },
+  {
+   "source": "external: TipRanks, December 2026, https://www.tipranks.com/news/company-announcements/nmdc-sets-iron-ore-prices-effective-december-8-2026",
+   "page": null,
+   "quote": "lump ore at 5,400 per ton, fines 4,500 per ton, effective 8 December 2026",
+   "grade": "EXTERNAL",
+   "why": null,
+   "assumption": "reference_price",
+   "type": "REPORTED",
+   "scope": "N/A"
+  },
+  {
+   "source": "external: The Hindu, 10 January 2026, https://www.thehindu.com/business/nmdc-revises-iron-ore-prices/article70491269.ece",
+   "page": null,
+   "quote": "unlike revisions in recent past, these are FOR prices exclusive of royalty, DMF, NMEDT",
+   "grade": "EXTERNAL",
+   "why": null,
+   "assumption": "reference_price",
+   "type": "REPORTED",
+   "scope": "N/A"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "Realisation by year, FY17-FY26: 2,445 to 6,302",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "reference_price",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "Realisation = iron ore revenue / tonnes sold",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "realisation_spread",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0478.md",
+   "page": 479,
+   "quote": "| Additional Royalty (22.50% premium) | 5,874.51",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0478.md",
+   "assumption": "levies_pct_realisation",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0478.md",
+   "page": 479,
+   "quote": "| Total | 11,082.25",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0478.md",
+   "assumption": "levies_pct_realisation",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/investor_presentation/pages/page_0006.md",
+   "page": 7,
+   "quote": "| Additional Amount (150% of Royalty) | 3,349",
+   "grade": "VERIFIED",
+   "found": "kb/investor_presentation/pages/page_0006.md",
+   "assumption": "levies_pct_realisation",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "FY26 and H1 FY27 operating cost / tonnes produced",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "cost_curve_position",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "kb/investor_presentation/pages/page_0006.md",
+   "page": 7,
+   "quote": "| Operational Expenses | 3,749",
+   "grade": "VERIFIED",
+   "found": "kb/investor_presentation/pages/page_0006.md",
+   "assumption": "cost_curve_position",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/concall/pages/page_0012.md",
+   "page": 13,
+   "quote": "This year we plan to do around 3 million ton",
+   "grade": "VERIFIED",
+   "found": "kb/concall/pages/page_0012.md",
+   "assumption": "volume",
+   "type": "GUIDANCE",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0124.md",
+   "page": 125,
+   "quote": "Pellet Plant, Nagarnar (2 MTPA)",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0124.md",
+   "assumption": "volume",
+   "type": "GUIDANCE",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "Segment revenue 3,386.58 on 2.87 MT",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "price",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "kb/concall/pages/page_0017.md",
+   "page": 18,
+   "quote": "maintain our EBITDA at around 42 to 43% this year",
+   "grade": "VERIFIED",
+   "found": "kb/concall/pages/page_0017.md",
+   "assumption": "ebitda_margin",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/investor_presentation/pages/page_0006.md",
+   "page": 7,
+   "quote": "| Pellets – Job Work Expenses | 677",
+   "grade": "VERIFIED",
+   "found": "kb/investor_presentation/pages/page_0006.md",
+   "assumption": "ebitda_margin",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0497.md",
+   "page": 498,
+   "quote": "24,723.45",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0497.md",
+   "assumption": "segment_margin",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "Derived",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "ebit_margin",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "kb/concall/pages/page_0009.md",
+   "page": 10,
+   "quote": "This year we expect to capex of around INR6,000 crores",
+   "grade": "VERIFIED",
+   "found": "kb/concall/pages/page_0009.md",
+   "assumption": "capex_pct_sales",
+   "type": "GUIDANCE",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/concall/pages/page_0009.md",
+   "page": 10,
+   "quote": "spend this INR40,000 crores, INR50,000 crores within the next 3 years",
+   "grade": "VERIFIED",
+   "found": "kb/concall/pages/page_0009.md",
+   "assumption": "capex_pct_sales",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0111.md",
+   "page": 112,
+   "quote": "Capital expenditure of ` 3,384 crore",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0111.md",
+   "assumption": "capex_pct_sales",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/concall/pages/page_0009.md",
+   "page": 10,
+   "quote": "completely geared towards capacity expansion projects only",
+   "grade": "VERIFIED",
+   "found": "kb/concall/pages/page_0009.md",
+   "assumption": "segment_capex_intensity",
+   "type": "GUIDANCE",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0429.md",
+   "page": 430,
+   "quote": "6,748.58",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0429.md",
+   "assumption": "dep_pct_sales",
+   "type": "REPORTED",
+   "scope": "CONSOLIDATED"
+  },
+  {
+   "source": "kb/concall/pages/page_0006.md",
+   "page": 7,
+   "quote": "we are doing about a INR100 crores every month",
+   "grade": "VERIFIED",
+   "found": "kb/concall/pages/page_0006.md",
+   "assumption": "dso",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0429.md",
+   "page": 430,
+   "quote": "9,206.19",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0429.md",
+   "assumption": "dso",
+   "type": "REPORTED",
+   "scope": "CONSOLIDATED"
+  },
+  {
+   "source": "kb/investor_presentation/pages/page_0006.md",
+   "page": 7,
+   "quote": "| Stock Adjustment | (1,430)",
+   "grade": "VERIFIED",
+   "found": "kb/investor_presentation/pages/page_0006.md",
+   "assumption": "dio",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0429.md",
+   "page": 430,
+   "quote": "372.79",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0429.md",
+   "assumption": "dpo",
+   "type": "REPORTED",
+   "scope": "CONSOLIDATED"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "dso + dio - dpo",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "segment_wc_days",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "history.json",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "nwc_pct_sales",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0481.md",
+   "page": 482,
+   "quote": "25.168%",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0481.md",
+   "assumption": "effective_tax_rate",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  },
+  {
+   "source": "external: Trading Economics, 28 December 2026, https://tradingeconomics.com/india/government-bond-yield",
+   "page": null,
+   "quote": "Yield on India 10Y rose to 7.27% on December 28, 2026",
+   "grade": "EXTERNAL",
+   "why": null,
+   "assumption": "interest_rate",
+   "type": "MARKET",
+   "scope": "N/A"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "Matches the long-run price growth",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "terminal_growth",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "FY26 EBIT after tax / invested capital",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "terminal_ronic",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "external: Trading Economics, 28 December 2026, https://tradingeconomics.com/india/government-bond-yield",
+   "page": null,
+   "quote": "Yield on India 10Y rose to 7.27% on December 28, 2026",
+   "grade": "EXTERNAL",
+   "why": null,
+   "assumption": "risk_free_rate",
+   "type": "MARKET",
+   "scope": "N/A"
+  },
+  {
+   "source": "external: analyst",
+   "page": null,
+   "quote": "House convention",
+   "grade": "EXTERNAL",
+   "why": "no URL in the source text",
+   "assumption": "equity_risk_premium",
+   "type": "ANALYST",
+   "scope": "N/A"
+  },
+  {
+   "source": "external: Yahoo Finance, https://finance.yahoo.com/quote/NMDC.NS",
+   "page": null,
+   "quote": "NMDC.NS against NIFTY 50, computed 29 December 2026",
+   "grade": "EXTERNAL",
+   "why": null,
+   "assumption": "beta",
+   "type": "REPORTED",
+   "scope": "N/A"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0429.md",
+   "page": 430,
+   "quote": "5,874.10",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0429.md",
+   "assumption": "target_debt_weight",
+   "type": "REPORTED",
+   "scope": "CONSOLIDATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0465.md",
+   "page": 466,
+   "quote": "10,943.22",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0465.md",
+   "assumption": "net_debt",
+   "type": "REPORTED",
+   "scope": "CONSOLIDATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0429.md",
+   "page": 430,
+   "quote": "5,874.10",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0429.md",
+   "assumption": "net_debt",
+   "type": "REPORTED",
+   "scope": "CONSOLIDATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0429.md",
+   "page": 430,
+   "quote": "506.24",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0429.md",
+   "assumption": "lease_liabilities",
+   "type": "REPORTED",
+   "scope": "CONSOLIDATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0429.md",
+   "page": 430,
+   "quote": "13.59",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0429.md",
+   "assumption": "minority_interest",
+   "type": "REPORTED",
+   "scope": "CONSOLIDATED"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0113.md",
+   "page": 114,
+   "quote": "879,18,17,550 equity shares",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0113.md",
+   "assumption": "shares_out",
+   "type": "REPORTED",
+   "scope": "BOTH_ON_PAGE"
+  },
+  {
+   "source": "external: Yahoo Finance, 29 December 2026, https://finance.yahoo.com/quote/NMDC.NS",
+   "page": null,
+   "quote": "Regular market price 64.85",
+   "grade": "EXTERNAL",
+   "why": null,
+   "assumption": "current_price",
+   "type": "REPORTED",
+   "scope": "N/A"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "From iron_ore_sales_volume",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "volume_growth",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "data/operating.json",
+   "page": null,
+   "quote": "From reference_price",
+   "grade": "DERIVED",
+   "why": null,
+   "assumption": "pricing_growth",
+   "type": "DERIVED",
+   "scope": "N/A"
+  },
+  {
+   "source": "kb/annual_report/pages/page_0478.md",
+   "page": 479,
+   "quote": "| Total | 1,940.07",
+   "grade": "VERIFIED",
+   "found": "kb/annual_report/pages/page_0478.md",
+   "assumption": "employee_cost",
+   "type": "REPORTED",
+   "scope": "UNSTATED"
+  }
+ ]
+}

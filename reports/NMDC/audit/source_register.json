@@ -1,0 +1,179 @@
+{
+ "built_at": "2027-01-02T20:18:10",
+ "documents": [
+  {
+   "id": "SRC-01",
+   "path": "inputs/annual_report.pdf",
+   "kind": "annual report",
+   "sha256": "4786407c5989fb9797e69d816a8a8181b4ed6b26ae11a9445d204f2f7d844901",
+   "bytes": 16540268,
+   "pages": 554,
+   "file_date": "2026-12-29"
+  },
+  {
+   "id": "SRC-02",
+   "path": "inputs/concall.pdf",
+   "kind": "earnings call transcript",
+   "sha256": "083b68fb39ac0c1199f69857e999e6957f63d18ef4a972f7bed08930809bc61e",
+   "bytes": 977414,
+   "pages": 19,
+   "file_date": "2026-12-29"
+  },
+  {
+   "id": "SRC-03",
+   "path": "inputs/investor_presentation.pdf",
+   "kind": "investor presentation",
+   "sha256": "ddd46c4d76d864d6e03fbe0a732c9fd7edea240200a9ee505d22754a21ebea0a",
+   "bytes": 2276248,
+   "pages": 15,
+   "file_date": "2026-12-29"
+  },
+  {
+   "id": "SRC-04",
+   "path": "inputs/screener.xlsx",
+   "kind": "Screener.in export",
+   "sha256": "266a97a5d95a07dfac5b36b38cf611c86ef93745f1ad29c8ed5c5372e2aee13a",
+   "bytes": 29242,
+   "pages": null,
+   "file_date": "2026-12-29"
+  },
+  {
+   "id": "SRC-05",
+   "path": "inputs/peers/COALINDIA.xlsx",
+   "kind": "peer export",
+   "sha256": "686cc565777102f444ffff159138e4798f8ac05c0fd2fcd6b42bf768d3731eaa",
+   "bytes": 29400,
+   "pages": null,
+   "file_date": "2026-12-29"
+  },
+  {
+   "id": "SRC-06",
+   "path": "inputs/peers/GPIL.xlsx",
+   "kind": "peer export",
+   "sha256": "e7026c990df07cc863e74fd612e1ad72ef18a436d3d264900d408300f908ec6f",
+   "bytes": 29027,
+   "pages": null,
+   "file_date": "2026-12-29"
+  },
+  {
+   "id": "SRC-07",
+   "path": "inputs/peers/LLOYDSME.xlsx",
+   "kind": "peer export",
+   "sha256": "914c5d23ad45e12013b60cfd3a1115ff9522f797c45432dc02b9eba003d03dc5",
+   "bytes": 29006,
+   "pages": null,
+   "file_date": "2026-12-29"
+  },
+  {
+   "id": "SRC-08",
+   "path": "inputs/peers/MOIL.xlsx",
+   "kind": "peer export",
+   "sha256": "d978d757c86ae9b6352cfddb2361aac8e543be5fead2c922943ba3014a5bdc87",
+   "bytes": 28553,
+   "pages": null,
+   "file_date": "2026-12-29"
+  },
+  {
+   "id": "SRC-09",
+   "path": "inputs/peers/SANDUMA.xlsx",
+   "kind": "peer export",
+   "sha256": "cfc24ae754284f26ae6bc50399c5b6866393634354b128eb2c0144ff8f244c41",
+   "bytes": 28942,
+   "pages": null,
+   "file_date": "2026-12-29"
+  }
+ ],
+ "knowledge_bases": [
+  {
+   "kb": "kb/annual_report",
+   "sha256": "4786407c5989fb9797e69d816a8a8181b4ed6b26ae11a9445d204f2f7d844901",
+   "built_from": "SRC-01",
+   "status": "MATCH"
+  },
+  {
+   "kb": "kb/concall",
+   "sha256": "083b68fb39ac0c1199f69857e999e6957f63d18ef4a972f7bed08930809bc61e",
+   "built_from": "SRC-02",
+   "status": "MATCH"
+  },
+  {
+   "kb": "kb/investor_presentation",
+   "sha256": "ddd46c4d76d864d6e03fbe0a732c9fd7edea240200a9ee505d22754a21ebea0a",
+   "built_from": "SRC-03",
+   "status": "MATCH"
+  }
+ ],
+ "external_sources": [
+  {
+   "assumption": "production_volume",
+   "source": "external: SteelOrbis, December 2026, https://www.steelorbis.com/steel-news/latest-news/indias-nmdc-limited-sees-iron-ore-output-rise-20-percent-in-november-2026",
+   "url": "https://www.steelorbis.com/steel-news/latest-news/indias-nmdc-limited-sees-iron-ore-output-rise-20-percent-in-november-2026-1495011.htm",
+   "dated": "December 2026",
+   "gap": null
+  },
+  {
+   "assumption": "reference_price",
+   "source": "external: S&P Global via SteelOrbis, December 2026, steelorbis.com",
+   "url": "steelorbis.com",
+   "dated": "December 2026",
+   "gap": null
+  },
+  {
+   "assumption": "reference_price",
+   "source": "external: Fitch via SXCoal, December 2026, en.sxcoal.com",
+   "url": "en.sxcoal.com",
+   "dated": "December 2026",
+   "gap": null
+  },
+  {
+   "assumption": "reference_price",
+   "source": "external: TipRanks, December 2026, https://www.tipranks.com/news/company-announcements/nmdc-sets-iron-ore-prices-effective-december-8-2026",
+   "url": "https://www.tipranks.com/news/company-announcements/nmdc-sets-iron-ore-prices-effective-december-8-2026",
+   "dated": "December 2026",
+   "gap": null
+  },
+  {
+   "assumption": "reference_price",
+   "source": "external: The Hindu, 10 January 2026, https://www.thehindu.com/business/nmdc-revises-iron-ore-prices/article70491269.ece",
+   "url": "https://www.thehindu.com/business/nmdc-revises-iron-ore-prices/article70491269.ece",
+   "dated": "10 January 2026",
+   "gap": null
+  },
+  {
+   "assumption": "interest_rate",
+   "source": "external: Trading Economics, 28 December 2026, https://tradingeconomics.com/india/government-bond-yield",
+   "url": "https://tradingeconomics.com/india/government-bond-yield",
+   "dated": "28 December 2026",
+   "gap": null
+  },
+  {
+   "assumption": "risk_free_rate",
+   "source": "external: Trading Economics, 28 December 2026, https://tradingeconomics.com/india/government-bond-yield",
+   "url": "https://tradingeconomics.com/india/government-bond-yield",
+   "dated": "28 December 2026",
+   "gap": null
+  },
+  {
+   "assumption": "equity_risk_premium",
+   "source": "external: analyst",
+   "url": null,
+   "dated": null,
+   "gap": "no URL, no date"
+  },
+  {
+   "assumption": "beta",
+   "source": "external: Yahoo Finance, https://finance.yahoo.com/quote/NMDC.NS",
+   "url": "https://finance.yahoo.com/quote/NMDC.NS",
+   "dated": null,
+   "gap": "no date"
+  },
+  {
+   "assumption": "current_price",
+   "source": "external: Yahoo Finance, 29 December 2026, https://finance.yahoo.com/quote/NMDC.NS",
+   "url": "https://finance.yahoo.com/quote/NMDC.NS",
+   "dated": "29 December 2026",
+   "gap": null
+  }
+ ],
+ "status": "PASS"
+}

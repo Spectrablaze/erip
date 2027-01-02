@@ -1,0 +1,720 @@
+{
+ "run_at": "2027-01-02T19:59:48",
+ "method": "nav",
+ "thresholds": {
+  "net_debt_ebitda_max": {
+   "value": 0,
+   "kind": "the point where net cash is used up, not a covenant",
+   "source": "Crisil Ratings, 5 May 2026 (AAA/Stable): the rating cites a net cash position and expects capex to be funded 'largely through internal accrual'; a downgrade trigger is 'any major, debt-funded capex weakening the capital structure'. No numeric limit is published."
+  },
+  "interest_cover_min": {
+   "value": 3.0,
+   "kind": "house reference",
+   "source": "EBITDA / interest of 3.0x, the same floor as our other reports. No covenant is disclosed."
+  }
+ },
+ "base": {
+  "value_per_share": 53.4,
+  "target": 55.0,
+  "rating": "SELL",
+  "peak_nd_ebitda": -0.24,
+  "peak_nd_ebitda_year": "Mar-31E",
+  "min_interest_cover": 19.56,
+  "min_interest_cover_year": "Mar-29E",
+  "peak_revolver": 0,
+  "peak_revolver_year": "Mar-27E",
+  "min_cash_headroom": 6034,
+  "nd_ebitda_path": [
+   -0.59,
+   -0.56,
+   -0.47,
+   -0.25,
+   -0.24,
+   -0.41,
+   -0.69,
+   -1.03,
+   -1.36,
+   -1.68
+  ],
+  "breaches": [],
+  "net_debt_path": [
+   -6660,
+   -5786,
+   -4396,
+   -2499,
+   -2617,
+   -4684,
+   -8345,
+   -12702,
+   -17164,
+   -21752
+  ],
+  "peak_net_debt": -2499,
+  "last_year": 2053
+ },
+ "invariant_violations": [],
+ "cases": [
+  {
+   "value_per_share": 34.2,
+   "target": 35.0,
+   "rating": "SELL",
+   "peak_nd_ebitda": -0.29,
+   "peak_nd_ebitda_year": "Mar-31E",
+   "min_interest_cover": 14.57,
+   "min_interest_cover_year": "Mar-30E",
+   "peak_revolver": 0,
+   "peak_revolver_year": "Mar-27E",
+   "min_cash_headroom": 5726,
+   "nd_ebitda_path": [
+    -0.59,
+    -0.61,
+    -0.62,
+    -0.47,
+    -0.29,
+    -0.36,
+    -0.6,
+    -0.9,
+    -1.19,
+    -1.46
+   ],
+   "breaches": [],
+   "net_debt_path": [
+    -6660,
+    -6032,
+    -4971,
+    -3268,
+    -2191,
+    -2930,
+    -5111,
+    -7820,
+    -10546,
+    -13295
+   ],
+   "peak_net_debt": -2191,
+   "last_year": 2053,
+   "name": "Ore follows Fitch's forecast",
+   "why": "Fitch has USD 90, 80 and 75 a tonne for 2027 to 2029 against 100 in 2026. Output and spending as in the base case.",
+   "watch": "Average realised price below INR 4,900 a tonne in H1 FY28"
+  },
+  {
+   "value_per_share": 27.9,
+   "target": 30.0,
+   "rating": "SELL",
+   "peak_nd_ebitda": 0.03,
+   "peak_nd_ebitda_year": "Mar-31E",
+   "min_interest_cover": 12.99,
+   "min_interest_cover_year": "Mar-28E",
+   "peak_revolver": 0,
+   "peak_revolver_year": "Mar-27E",
+   "min_cash_headroom": 3303,
+   "nd_ebitda_path": [
+    -0.59,
+    -1.33,
+    -0.68,
+    -0.17,
+    0.03,
+    -0.03,
+    -0.27,
+    -0.55,
+    -0.83,
+    -1.1
+   ],
+   "breaches": [
+    "net cash gone in Mar-31E"
+   ],
+   "net_debt_path": [
+    -6660,
+    -8272,
+    -4332,
+    -1087,
+    232,
+    -243,
+    -2137,
+    -4529,
+    -6919,
+    -9320
+   ],
+   "peak_net_debt": 232,
+   "last_year": 2053,
+   "name": "The FY23 price fall repeats in FY28 (-28%)",
+   "why": "NMDC's average price fell from INR 6,302 to 4,565 in one year. Here it falls by the same share in FY28 and stays there through FY29.",
+   "watch": "Two or more list price cuts in one quarter"
+  },
+  {
+   "value_per_share": 42.6,
+   "target": 45.0,
+   "rating": "SELL",
+   "peak_nd_ebitda": 0.91,
+   "peak_nd_ebitda_year": "Mar-31E",
+   "min_interest_cover": 12.16,
+   "min_interest_cover_year": "Mar-31E",
+   "peak_revolver": 6314,
+   "peak_revolver_year": "Mar-31E",
+   "min_cash_headroom": 0,
+   "nd_ebitda_path": [
+    -0.39,
+    -0.07,
+    0.38,
+    0.83,
+    0.91,
+    0.65,
+    0.3,
+    -0.07,
+    -0.43,
+    -0.78
+   ],
+   "breaches": [
+    "net cash gone in Mar-29E to Mar-33E",
+    "revolver drawn, peak INR 6,314 Cr"
+   ],
+   "net_debt_path": [
+    -4395,
+    -712,
+    3610,
+    8168,
+    9850,
+    7507,
+    3621,
+    -912,
+    -5500,
+    -10165
+   ],
+   "peak_net_debt": 9850,
+   "last_year": 2053,
+   "name": "Spending of INR 45,000 Cr, no extra output",
+   "why": "Middle of management's INR 40,000-50,000 Cr. Our base case spends INR 32,000 Cr.",
+   "watch": "Annual capital spending above INR 9,000 Cr"
+  },
+  {
+   "value_per_share": 50.3,
+   "target": 55.0,
+   "rating": "SELL",
+   "peak_nd_ebitda": -0.35,
+   "peak_nd_ebitda_year": "Mar-31E",
+   "min_interest_cover": 16.64,
+   "min_interest_cover_year": "Mar-29E",
+   "peak_revolver": 0,
+   "peak_revolver_year": "Mar-27E",
+   "min_cash_headroom": 6833,
+   "nd_ebitda_path": [
+    -0.59,
+    -0.75,
+    -0.79,
+    -0.41,
+    -0.35,
+    -0.44,
+    -0.61,
+    -0.84,
+    -1.1,
+    -1.42
+   ],
+   "breaches": [],
+   "net_debt_path": [
+    -6660,
+    -7120,
+    -6305,
+    -3549,
+    -3298,
+    -4537,
+    -6913,
+    -10149,
+    -13880,
+    -18374
+   ],
+   "peak_net_debt": -3298,
+   "last_year": 2053,
+   "name": "New tonnes arrive two years late",
+   "why": "Output stays at the FY27 level to FY29 while the projects are paid for on schedule: permits, the railway or the crushing plants slip.",
+   "watch": "Operating consent still at about 58.8 MT in March 2028"
+  },
+  {
+   "value_per_share": 46.0,
+   "target": 50.0,
+   "rating": "SELL",
+   "peak_nd_ebitda": 0.51,
+   "peak_nd_ebitda_year": "Mar-30E",
+   "min_interest_cover": 18.21,
+   "min_interest_cover_year": "Mar-31E",
+   "peak_revolver": 1579,
+   "peak_revolver_year": "Mar-31E",
+   "min_cash_headroom": 0,
+   "nd_ebitda_path": [
+    -0.59,
+    0.13,
+    0.31,
+    0.51,
+    0.47,
+    0.28,
+    -0.01,
+    -0.35,
+    -0.67,
+    -0.99
+   ],
+   "breaches": [
+    "net cash gone in Mar-28E to Mar-32E",
+    "revolver drawn, peak INR 1,579 Cr"
+   ],
+   "net_debt_path": [
+    -6660,
+    1308,
+    2901,
+    5010,
+    5114,
+    3272,
+    -162,
+    -4284,
+    -8506,
+    -12846
+   ],
+   "peak_net_debt": 5114,
+   "last_year": 2053,
+   "name": "Two state plants do not pay for a year",
+   "why": "About INR 6,995 Cr of ore sold to RINL and NMDC Steel in FY28 stays unpaid until the mines close. RINL's purchases are our estimate from 7-8 MT a year.",
+   "watch": "Dues from the two plants above INR 12,000 Cr"
+  },
+  {
+   "value_per_share": 38.7,
+   "target": 40.0,
+   "rating": "SELL",
+   "peak_nd_ebitda": -0.24,
+   "peak_nd_ebitda_year": "Mar-31E",
+   "min_interest_cover": 19.56,
+   "min_interest_cover_year": "Mar-29E",
+   "peak_revolver": 0,
+   "peak_revolver_year": "Mar-27E",
+   "min_cash_headroom": 6034,
+   "nd_ebitda_path": [
+    -0.59,
+    -0.56,
+    -0.47,
+    -0.25,
+    -0.24,
+    -0.41,
+    -0.69,
+    -1.03,
+    -1.36,
+    -1.68
+   ],
+   "breaches": [],
+   "net_debt_path": [
+    -6660,
+    -5786,
+    -4396,
+    -2499,
+    -2617,
+    -4684,
+    -8345,
+    -12702,
+    -17164,
+    -21752
+   ],
+   "peak_net_debt": -2499,
+   "last_year": 2043,
+   "name": "Chhattisgarh leases are not renewed",
+   "why": "Chhattisgarh stops after FY36. This cuts value and leaves the ten-year balance sheet unchanged.",
+   "watch": "No renewal application decided by 2033"
+  },
+  {
+   "value_per_share": 35.8,
+   "target": 35.0,
+   "rating": "SELL",
+   "peak_nd_ebitda": 1.32,
+   "peak_nd_ebitda_year": "Mar-30E",
+   "min_interest_cover": 8.28,
+   "min_interest_cover_year": "Mar-30E",
+   "peak_revolver": 9447,
+   "peak_revolver_year": "Mar-30E",
+   "min_cash_headroom": -9447,
+   "nd_ebitda_path": [
+    -0.59,
+    0.94,
+    1.18,
+    1.32,
+    1.19,
+    0.94,
+    0.59,
+    0.23,
+    -0.13,
+    -0.48
+   ],
+   "breaches": [
+    "net cash gone in Mar-28E to Mar-34E",
+    "revolver drawn, peak INR 9,447 Cr"
+   ],
+   "net_debt_path": [
+    -6660,
+    9695,
+    11086,
+    12982,
+    12865,
+    10798,
+    7137,
+    2780,
+    -1682,
+    -6270
+   ],
+   "overlay": true,
+   "peak_net_debt": 12982,
+   "last_year": 2053,
+   "name": "Karnataka tax paid in FY28, nothing recovered",
+   "why": "The disputed claim becomes law and payable at once. Calculated beside the model; no tax relief assumed.",
+   "watch": "Presidential assent to the Bill"
+  },
+  {
+   "value_per_share": 16.0,
+   "target": 15.0,
+   "rating": "SELL",
+   "peak_nd_ebitda": 2.35,
+   "peak_nd_ebitda_year": "Mar-31E",
+   "min_interest_cover": 5.27,
+   "min_interest_cover_year": "Mar-32E",
+   "peak_revolver": 14549,
+   "peak_revolver_year": "Mar-31E",
+   "min_cash_headroom": 0,
+   "nd_ebitda_path": [
+    -0.39,
+    0.62,
+    1.28,
+    2.14,
+    2.35,
+    2.13,
+    1.79,
+    1.45,
+    1.13,
+    0.82
+   ],
+   "breaches": [
+    "net cash gone in Mar-28E to Mar-36E",
+    "revolver drawn, peak INR 14,549 Cr"
+   ],
+   "net_debt_path": [
+    -4395,
+    6142,
+    10357,
+    14959,
+    18084,
+    17333,
+    15205,
+    12604,
+    10034,
+    7485
+   ],
+   "peak_net_debt": 18084,
+   "last_year": 2053,
+   "name": "Combined: Fitch price, INR 45,000 Cr, plants unpaid",
+   "why": "A weak steel market would hit the price and the two debtors together, while contracts for the projects are already signed.",
+   "watch": "Any two of the signals above in one year"
+  }
+ ],
+ "grid": {
+  "x": {
+   "label": "Ore price from FY28, against our path",
+   "steps": [
+    -20,
+    -10,
+    0,
+    10,
+    20
+   ],
+   "labels": [
+    "-20%",
+    "-10%",
+    "Base",
+    "+10%",
+    "+20%"
+   ]
+  },
+  "y": {
+   "label": "FY27-FY31 spending (INR Cr)",
+   "steps": [
+    32000,
+    40000,
+    45000,
+    50000
+   ],
+   "labels": [
+    "32,000",
+    "40,000",
+    "45,000",
+    "50,000"
+   ]
+  },
+  "cells": [
+   [
+    {
+     "value": 21.8,
+     "peak_nd_ebitda": 0.06,
+     "rating": "SELL",
+     "peak_revolver": 0
+    },
+    {
+     "value": 37.6,
+     "peak_nd_ebitda": -0.13,
+     "rating": "SELL",
+     "peak_revolver": 0
+    },
+    {
+     "value": 53.4,
+     "peak_nd_ebitda": -0.24,
+     "rating": "SELL",
+     "peak_revolver": 0
+    },
+    {
+     "value": 69.2,
+     "peak_nd_ebitda": -0.26,
+     "rating": "BUY",
+     "peak_revolver": 0
+    },
+    {
+     "value": 85.0,
+     "peak_nd_ebitda": -0.24,
+     "rating": "BUY",
+     "peak_revolver": 0
+    }
+   ],
+   [
+    {
+     "value": 15.1,
+     "peak_nd_ebitda": 1.3,
+     "rating": "SELL",
+     "peak_revolver": 4523
+    },
+    {
+     "value": 30.9,
+     "peak_nd_ebitda": 0.77,
+     "rating": "SELL",
+     "peak_revolver": 3010
+    },
+    {
+     "value": 46.7,
+     "peak_nd_ebitda": 0.47,
+     "rating": "SELL",
+     "peak_revolver": 1506
+    },
+    {
+     "value": 62.5,
+     "peak_nd_ebitda": 0.29,
+     "rating": "HOLD",
+     "peak_revolver": 5
+    },
+    {
+     "value": 78.3,
+     "peak_nd_ebitda": 0.21,
+     "rating": "BUY",
+     "peak_revolver": 0
+    }
+   ],
+   [
+    {
+     "value": 11.0,
+     "peak_nd_ebitda": 2.07,
+     "rating": "SELL",
+     "peak_revolver": 9330
+    },
+    {
+     "value": 26.8,
+     "peak_nd_ebitda": 1.33,
+     "rating": "SELL",
+     "peak_revolver": 7824
+    },
+    {
+     "value": 42.6,
+     "peak_nd_ebitda": 0.91,
+     "rating": "SELL",
+     "peak_revolver": 6314
+    },
+    {
+     "value": 58.4,
+     "peak_nd_ebitda": 0.64,
+     "rating": "HOLD",
+     "peak_revolver": 4814
+    },
+    {
+     "value": 74.2,
+     "peak_nd_ebitda": 0.5,
+     "rating": "BUY",
+     "peak_revolver": 3452
+    }
+   ],
+   [
+    {
+     "value": 6.9,
+     "peak_nd_ebitda": 2.85,
+     "rating": "SELL",
+     "peak_revolver": 14154
+    },
+    {
+     "value": 22.7,
+     "peak_nd_ebitda": 1.9,
+     "rating": "SELL",
+     "peak_revolver": 12646
+    },
+    {
+     "value": 38.5,
+     "peak_nd_ebitda": 1.35,
+     "rating": "SELL",
+     "peak_revolver": 11143
+    },
+    {
+     "value": 54.2,
+     "peak_nd_ebitda": 1.0,
+     "rating": "SELL",
+     "peak_revolver": 9640
+    },
+    {
+     "value": 70.0,
+     "peak_nd_ebitda": 0.79,
+     "rating": "BUY",
+     "peak_revolver": 8138
+    }
+   ]
+  ]
+ },
+ "reverse": [
+  {
+   "label": "Ore price cut from FY28",
+   "threshold": "net_debt_ebitda_max",
+   "unit": "%",
+   "shock": -17.75,
+   "result": "breaches at -17.8%",
+   "at_shock": {
+    "value_per_share": 25.3,
+    "target": 25.0,
+    "rating": "SELL",
+    "peak_nd_ebitda": 0.01,
+    "peak_nd_ebitda_year": "Mar-31E",
+    "min_interest_cover": 12.38,
+    "min_interest_cover_year": "Mar-29E",
+    "peak_revolver": 0,
+    "peak_revolver_year": "Mar-27E",
+    "min_cash_headroom": 3484,
+    "nd_ebitda_path": [
+     -0.59,
+     -1.14,
+     -0.82,
+     -0.24,
+     0.01,
+     -0.03,
+     -0.26,
+     -0.53,
+     -0.8,
+     -1.05
+    ],
+    "breaches": [
+     "net cash gone in Mar-31E"
+    ],
+    "net_debt_path": [
+     -6660,
+     -7869,
+     -4859,
+     -1448,
+     51,
+     -226,
+     -1899,
+     -4046,
+     -6176,
+     -8299
+    ],
+    "peak_net_debt": 51,
+    "last_year": 2053
+   }
+  },
+  {
+   "label": "FY27-FY31 spending (INR Cr)",
+   "threshold": "net_debt_ebitda_max",
+   "unit": " Cr",
+   "shock": 34820.31,
+   "result": "breaches at 34,820 Cr",
+   "at_shock": {
+    "value_per_share": 51.0,
+    "target": 55.0,
+    "rating": "SELL",
+    "peak_nd_ebitda": 0.01,
+    "peak_nd_ebitda_year": "Mar-31E",
+    "min_interest_cover": 19.56,
+    "min_interest_cover_year": "Mar-29E",
+    "peak_revolver": 0,
+    "peak_revolver_year": "Mar-27E",
+    "min_cash_headroom": 3449,
+    "nd_ebitda_path": [
+     -0.55,
+     -0.45,
+     -0.28,
+     -0.02,
+     0.01,
+     -0.18,
+     -0.48,
+     -0.82,
+     -1.16,
+     -1.49
+    ],
+    "breaches": [
+     "net cash gone in Mar-31E"
+    ],
+    "net_debt_path": [
+     -6168,
+     -4684,
+     -2656,
+     -185,
+     86,
+     -2046,
+     -5759,
+     -10154,
+     -14644,
+     -19249
+    ],
+    "peak_net_debt": 86,
+    "last_year": 2053
+   }
+  },
+  {
+   "label": "Extra days customers take to pay, from FY28",
+   "threshold": "net_debt_ebitda_max",
+   "unit": " days",
+   "shock": 24.22,
+   "result": "breaches at +24.2 days",
+   "at_shock": {
+    "value_per_share": 50.5,
+    "target": 55.0,
+    "rating": "SELL",
+    "peak_nd_ebitda": 0.01,
+    "peak_nd_ebitda_year": "Mar-31E",
+    "min_interest_cover": 19.56,
+    "min_interest_cover_year": "Mar-29E",
+    "peak_revolver": 0,
+    "peak_revolver_year": "Mar-27E",
+    "min_cash_headroom": 3426,
+    "nd_ebitda_path": [
+     -0.59,
+     -0.35,
+     -0.23,
+     -0.01,
+     0.01,
+     -0.15,
+     -0.43,
+     -0.75,
+     -1.07,
+     -1.39
+    ],
+    "breaches": [
+     "net cash gone in Mar-31E"
+    ],
+    "net_debt_path": [
+     -6660,
+     -3652,
+     -2201,
+     -83,
+     109,
+     -1703,
+     -5129,
+     -9308,
+     -13585,
+     -17980
+    ],
+    "peak_net_debt": 109,
+    "last_year": 2053
+   }
+  }
+ ],
+ "_note": "Each run rebuilds the three-statement model and values it with nav.value. Thresholds are reference levels with sources, not disclosed covenants."
+}

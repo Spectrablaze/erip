@@ -1,0 +1,53 @@
+<svg preserveAspectRatio="xMidYMid meet" width="329" height="230" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 329 230">
+<rect width="329" height="230" x="0" y="0" fill="none"></rect>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:700;" xml:space="preserve" y="5" transform="translate(0 2)" fill="#0b3d62">Days of sales owed by customers</text>
+<path d="M24.8 208.5L315 208.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr12-cls-54"></path>
+<path d="M24.8 172.5L315 172.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr12-cls-54"></path>
+<path d="M24.8 137.5L315 137.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr12-cls-54"></path>
+<path d="M24.8 101.5L315 101.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr12-cls-54"></path>
+<path d="M24.8 65.5L315 65.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr12-cls-54"></path>
+<path d="M24.8 30.5L315 30.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr12-cls-54"></path>
+<path d="M24.8 208.5L315 208.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-linecap="round" class="zr12-cls-54"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(20.8 208)" fill="#5b6875">0</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(20.8 172.4)" fill="#5b6875">20</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(20.8 136.8)" fill="#5b6875">40</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(20.8 101.2)" fill="#5b6875">60</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(20.8 65.6)" fill="#5b6875">80</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(20.8 30)" fill="#5b6875">100</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(40.9222 216)" fill="#5b6875">FY18</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(73.1667 216)" fill="#5b6875">FY19</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(105.4111 216)" fill="#5b6875">FY20</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(137.6556 216)" fill="#5b6875">FY21</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(169.9 216)" fill="#5b6875">FY22</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(202.1444 216)" fill="#5b6875">FY23</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(234.3889 216)" fill="#5b6875">FY24</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(266.6333 216)" fill="#5b6875">FY25</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(298.8778 216)" fill="#5b6875">FY26</text>
+<path d="M31.8 136.8L50 136.8A2 2 0 0 1 52 138.8L52 208L29.8 208L29.8 138.8A2 2 0 0 1 31.8 136.8Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr12-cls-55"></path>
+<path d="M64 129.7L82.3 129.7A2 2 0 0 1 84.3 131.7L84.3 208L62 208L62 131.7A2 2 0 0 1 64 129.7Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr12-cls-55"></path>
+<path d="M96.3 106.5L114.5 106.5A2 2 0 0 1 116.5 108.5L116.5 208L94.3 208L94.3 108.5A2 2 0 0 1 96.3 106.5Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr12-cls-55"></path>
+<path d="M128.5 115.4L146.8 115.4A2 2 0 0 1 148.8 117.4L148.8 208L126.5 208L126.5 117.4A2 2 0 0 1 128.5 115.4Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr12-cls-55"></path>
+<path d="M160.8 143.9L179 143.9A2 2 0 0 1 181 145.9L181 208L158.8 208L158.8 145.9A2 2 0 0 1 160.8 143.9Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="4" ecmeta_ssr_type="chart" class="zr12-cls-55"></path>
+<path d="M193 72.7L211.3 72.7A2 2 0 0 1 213.3 74.7L213.3 208L191 208L191 74.7A2 2 0 0 1 193 72.7Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="5" ecmeta_ssr_type="chart" class="zr12-cls-55"></path>
+<path d="M225.3 88.7L243.5 88.7A2 2 0 0 1 245.5 90.7L245.5 208L223.3 208L223.3 90.7A2 2 0 0 1 225.3 88.7Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="6" ecmeta_ssr_type="chart" class="zr12-cls-55"></path>
+<path d="M257.5 54.9L275.8 54.9A2 2 0 0 1 277.8 56.9L277.8 208L255.5 208L255.5 56.9A2 2 0 0 1 257.5 54.9Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="7" ecmeta_ssr_type="chart" class="zr12-cls-55"></path>
+<path d="M289.8 37.1L308 37.1A2 2 0 0 1 310 39.1L310 208L287.8 208L287.8 39.1A2 2 0 0 1 289.8 37.1Z" fill="#c2691c" ecmeta_series_index="0" ecmeta_data_index="8" ecmeta_ssr_type="chart" class="zr12-cls-56"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:400;" y="-5" transform="translate(40.9222 133.8)" fill="#5b6875">40</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:700;" y="-5" transform="translate(298.8778 34.12)" fill="#c2691c">96</text>
+<style ><![CDATA[
+.zr12-cls-54:hover {
+pointer-events:none;
+}
+.zr12-cls-55:hover {
+cursor:pointer;
+fill:rgba(12,67,107,1);
+}
+.zr12-cls-56:hover {
+cursor:pointer;
+fill:rgba(213,115,30,1);
+}
+
+]]>
+
+</style>
+</svg>

@@ -112,7 +112,7 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
   <h1>Initiating-coverage research, built from the filings up</h1>
   <p class="lede">Each report starts from the company's own annual report, presentations and call transcripts. Every forecast
   assumption is cited to a page, the cash flows come from a three-statement model whose balance sheet ties, and the valuation
-  below is the same DCF the report and the Excel model use. Move the sliders to see what it takes to reach the share price.</p>
+  below is the same calculation the report and the Excel model use. Move the sliders to see what it takes to reach the share price.</p>
   <div class="toplinks"><a href="https://github.com/Spectrablaze/erip">Repository and pipeline</a>
   <a href="#method">How it is built</a></div>
 </header>
@@ -132,22 +132,22 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
       <div class="note" id="scenNote"></div></div>
     <div class="ctl"><label for="wacc">WACC <span id="waccV" class="num"></span></label>
       <input id="wacc" type="range" step="0.001"></div>
-    <div class="ctl"><label for="g">Terminal growth <span id="gV" class="num"></span></label>
+    <div class="ctl"><label for="g"><span id="gL">Terminal growth</span> <span id="gV" class="num"></span></label>
       <input id="g" type="range" step="0.0025"></div>
-    <div class="ctl"><label for="mult">Exit EV/EBITDA <span id="multV" class="num"></span></label>
+    <div class="ctl"><label for="mult"><span id="multL">Exit EV/EBITDA</span> <span id="multV" class="num"></span></label>
       <input id="mult" type="range" step="0.5"></div>
     <button class="reset" id="reset">Reset to the published case</button>
     <div class="note" id="method1"></div>
   </div>
   <div class="card">
     <div class="outs">
-      <div class="out"><div class="lab">Perpetuity DCF</div><div class="big num" id="oPerp"></div><div class="sub" id="oPerpS"></div></div>
-      <div class="out"><div class="lab">DCF at exit multiple</div><div class="big num" id="oExit"></div><div class="sub" id="oExitS"></div></div>
+      <div class="out"><div class="lab" id="oPerpL">Perpetuity DCF</div><div class="big num" id="oPerp"></div><div class="sub" id="oPerpS"></div></div>
+      <div class="out"><div class="lab" id="oExitL">DCF at exit multiple</div><div class="big num" id="oExit"></div><div class="sub" id="oExitS"></div></div>
       <div class="out"><div class="lab">What-if target and rating</div><div id="oRate"></div><div class="sub" id="oRateS"></div></div>
     </div>
     <div class="chartbox"><svg id="ff" width="100%" height="230" role="img" aria-label="Value per share by method against the share price"></svg></div>
     <div class="legend"><span><i style="background:var(--bar)"></i>Peer multiple bands</span>
-      <span><i style="background:var(--dcf)"></i>DCF bear to bull</span><span><i style="background:var(--bar2)"></i>Your inputs</span>
+      <span><i style="background:var(--dcf)"></i>Our value, bear to bull</span><span><i style="background:var(--bar2)"></i>Your inputs</span>
       <span><i style="background:var(--accent)"></i>Share price</span></div>
   </div>
 </div>
@@ -164,7 +164,7 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
 
 <h2>What moves the value (INR per share, base case)</h2>
 <div class="card chartbox" style="padding-top:12px"><svg id="tor" width="100%" height="230" role="img" aria-label="Sensitivity tornado"></svg>
-  <div class="note">Each bar re-runs the full three-statement model with one driver flexed.</div></div>
+  <div class="note" id="torNote"></div></div>
 
 <h2>Stress tests: what breaks the balance sheet</h2>
 <div class="card chartbox" style="padding-top:12px"><div id="stress"></div></div>
@@ -175,11 +175,11 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
   <div class="card step"><b>Strategy gate</b><p>Each segment's economics and the valuation methods that fit are set and approved before any number.</p></div>
   <div class="card step"><b>Cited assumptions</b><p>Every driver carries a page reference and a confidence level, or is declared unsupported.</p></div>
   <div class="card step"><b>Three-statement model</b><p>A linked P&amp;L, balance sheet and cash flow with a revolver; it must tie every year of every scenario.</p></div>
-  <div class="card step"><b>Valuation</b><p>FCFF DCF on those cash flows, dated to the net-debt date, with a terminal value funded at the company's own return on capital.</p></div>
+  <div class="card step"><b>Valuation</b><p>FCFF DCF on those cash flows, dated to the net-debt date, with a terminal value funded at the company's own return on capital. A miner is valued on its reserve until the ore runs out.</p></div>
   <div class="card step"><b>Verification</b><p>Layout, type size, figure tracing and a check that no model output is typed into the prose; the Excel model is recalculated against every scenario.</p></div>
 </div>
 <div class="why" style="margin-top:12px">
-  <div class="card"><b>One DCF everywhere.</b> The report, the Excel model and this page compute the same value from the same cash flows. The Excel file is live formulas with a scenario switch, not a printout.</div>
+  <div class="card"><b>One valuation everywhere.</b> The report, the Excel model and this page compute the same value from the same cash flows. The Excel file is live formulas with a scenario switch, not a printout.</div>
   <div class="card"><b>Calls are scored.</b> Each rating is logged with dated falsifiers and a review date, and update notes score it against what happened.</div>
 </div>
 
@@ -198,6 +198,7 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
   const D = window.ERIP;
   const $ = id => document.getElementById(id);
   const inr = v => "INR " + Math.round(v).toLocaleString("en-IN");
+  const inr2 = v => "INR " + (v < 100 ? v.toFixed(2) : Math.round(v).toLocaleString("en-IN"));   // low-priced shares need the paise
   const pct = (v, d=1) => (v*100).toFixed(d) + "%";
   const sgn = v => (v >= 0 ? "+" : "") + (v*100).toFixed(1) + "%";
   // latest market price per call, written by live_prices.py; the page works without it
@@ -211,7 +212,29 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
     return c.ronic ? c.nopat_T * (1 + g) * (1 - g / c.ronic) / (w - g) : c.fcff[c.fcff.length - 1] * (1 + g) / (w - g);
   }
   function eq(c, w, ev){ return (ev - c.net_debt - (c.claims || 0) + c.nonop) * c.roll / c.shares; }
-  const perp = (c, w, g) => eq(c, w, pv(c, w) + tv(c, w, g) / Math.pow(1 + w, c.terminal_period));
+  const perpetuity = (c, w, g) => eq(c, w, pv(c, w) + tv(c, w, g) / Math.pow(1 + w, c.terminal_period));
+  // ---- mine-life value, as nav.py computes it: mine the rest of the reserve year by year, no terminal value
+  function mine(c, w, pg, reserve){
+    const N = c.nav, a = N.anchor, per = c.periods[c.periods.length - 1], ci = N.cost_inflation;
+    const lev0 = N.levy * N.price * N.tonnes / 10, opex0 = a.revenue - lev0 - a.ebitda, ratio = a.trade_nwc / a.revenue;
+    let pool = a.asset_pool, nwc = a.trade_nwc, left = reserve - N.forecast_tonnes, k = 0, tail = 0;
+    while (left > 1e-9 && k < 200){
+      k++;
+      const q = Math.min(N.tonnes, left), f = q / N.tonnes, up = Math.pow(1 + pg, k), ic = Math.pow(1 + ci, k);
+      const rev = a.revenue * f * up, capex = a.capex * f * ic, ebitda = rev - lev0 * f * up - opex0 * f * ic;
+      const dep = (pool + capex) * q / left, d = ratio * rev - nwc;
+      pool += capex - dep; nwc += d; left -= q;
+      tail += (ebitda - a.tax * (ebitda - dep) - capex - d) / Math.pow(1 + w, per + k);
+    }
+    return {pe: pv(c, w), pt: tail, wc: nwc / Math.pow(1 + w, per + k + 1), last: N.first_fy + c.fcff.length + k - 1};
+  }
+  function mineValue(c, w, pg, reserve){
+    const m = mine(c, w, pg, reserve ?? c.nav.reserve), other = Object.values(c.nav.other).reduce((s, v) => s + v, 0);
+    return (m.pe + m.pt + m.wc + other) * c.roll / c.shares;
+  }
+  // the value the target is set on: mine life for a miner, otherwise the perpetuity DCF
+  const perp = (c, w, g, r) => c.nav ? mineValue(c, w, g, r) : perpetuity(c, w, g);
+  const isNav = () => !!co.cases.base.nav;
   const exitv = (c, w, m) => eq(c, w, pv(c, w) + m * c.ebitda_T / Math.pow(1 + w, c.terminal_period));
   const rating = (o, co) => o > co.buy_above / 100 ? "BUY" : (o < -co.sell_below / 100 ? "SELL" : "HOLD");
   // the published call comes from model.py; the page never recomputes it
@@ -232,9 +255,9 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
     $("call").innerHTML = `
       <div><div class="lab">${co.ticker}</div><div style="font-weight:700;margin-top:4px">${co.name}</div><div class="sub">Cover ${co.cover_date}</div></div>
       <div><div class="lab">Rating</div><span class="rating ${p.rating}">${p.rating}</span></div>
-      <div><div class="lab">Target price</div><div class="big num">${inr(p.target)}</div><div class="sub">Perpetuity DCF, ${co.target.horizon_months}m forward</div></div>
-      <div><div class="lab">Share price</div><div class="big num">${inr(co.cmp)}</div><div class="sub">at the cover date</div>${lv ? `<div class="sub num" style="margin-top:4px"><b>Latest ${inr(lv.price)}</b>, ${day(lv.date)}, ${lv.time} IST</div>` : ""}</div>
-      <div><div class="lab">To target</div><div class="big num" style="color:${p.ups < 0 ? "var(--neg)" : "var(--pos)"}">${sgn(p.ups)}</div><div class="sub">bear to bull perpetuity INR ${co.range.low}–${co.range.high}</div></div>`;
+      <div><div class="lab">Target price</div><div class="big num">${inr(p.target)}</div><div class="sub">${isNav() ? "Mine-life value" : "Perpetuity DCF"}, ${co.target.horizon_months}m forward</div></div>
+      <div><div class="lab">Share price</div><div class="big num">${inr2(co.cmp)}</div><div class="sub">at the cover date</div>${lv ? `<div class="sub num" style="margin-top:4px"><b>Latest ${inr2(lv.price)}</b>, ${day(lv.date)}, ${lv.time} IST</div>` : ""}</div>
+      <div><div class="lab">To target</div><div class="big num" style="color:${p.ups < 0 ? "var(--neg)" : "var(--pos)"}">${sgn(p.ups)}</div><div class="sub">bear to bull ${isNav() ? "value" : "perpetuity"} INR ${co.range.low}–${co.range.high}</div></div>`;
     $("btns").innerHTML = `<a class="btn" href="${co.pdf}">Read the report (PDF)</a><a class="btn" href="${co.xlsx}">Excel model, live formulas</a><a class="btn" href="${co.audit}">Audit trail</a>` +
       (co.validation_pack ? `<a class="btn" href="${co.validation_pack}">Validation pack</a>` : "");
   }
@@ -242,10 +265,10 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
   // ---- controls -----------------------------------------------------------------------------
   function setCase(k){
     caseKey = k; const c = co.cases[k];
-    st = {w: c.wacc, g: c.g, m: co.house_multiple};
+    const nav = c.nav; st = nav ? {w: c.wacc, g: nav.price_growth, m: nav.reserve} : {w: c.wacc, g: c.g, m: co.house_multiple};
     const W = $("wacc"); W.min = (c.wacc - 0.04).toFixed(3); W.max = (c.wacc + 0.04).toFixed(3); W.value = c.wacc;
-    const G = $("g"); G.min = 0; G.max = 0.07; G.value = c.g;
-    const M = $("mult"); M.min = 4; M.max = 24; M.value = co.house_multiple;
+    const G = $("g"), M = $("mult"); G.min = 0; G.max = nav ? 0.06 : 0.07; G.value = st.g;
+    M.step = nav ? 1 : 0.5; M.min = nav ? 1200 : 4; M.max = nav ? 2800 : 24; M.value = st.m;
     $("scen").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
     $("scenNote").textContent = `${k[0].toUpperCase() + k.slice(1)} case: its own three-statement run. Cases are a range, not probability-weighted.`;
     render();
@@ -256,8 +279,15 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
     $("scen").querySelectorAll("button").forEach(b => b.onclick = () => setCase(b.dataset.k));
     ["wacc", "g", "mult"].forEach(id => $(id).oninput = () => { st = {w: +$("wacc").value, g: +$("g").value, m: +$("mult").value}; render(); });
     $("reset").onclick = () => setCase("base");
-    const b = co.cases.base;
-    $("method1").textContent = `Cash flows discounted from the net-debt date${b.first_year_share < 1 ? ` (first year counted ${Math.round(b.first_year_share * 100)}%)` : ""}, ` +
+    const b = co.cases.base, nav = b.nav;
+    $("gL").textContent = nav ? `Ore price growth after ${co.years[co.years.length - 1].replace("E", "")}` : "Terminal growth";
+    $("multL").textContent = nav ? "Reserve" : "Exit EV/EBITDA";
+    $("oPerpL").textContent = nav ? "Mine-life value" : "Perpetuity DCF";
+    $("oExitL").textContent = nav ? "Perpetuity DCF" : "DCF at exit multiple";
+    $("torNote").textContent = nav ? "Each bar re-runs the valuation with one input changed." : "Each bar re-runs the full three-statement model with one driver flexed.";
+    $("method1").textContent = nav ? `Ten forecast years, then the reserve is mined at ${nav.tonnes} MT a year until it is gone, with costs rising ${pct(nav.cost_inflation)} a year. ` +
+      `No terminal value. The ore price inside the forecast is fixed per scenario, so switch scenario to change it. Target = mine-life value, ` +
+      `${co.target.horizon_months} months forward at the cost of equity, less dividends; rating bands BUY above +${co.buy_above}%, SELL below -${co.sell_below}%.` : `Cash flows discounted from the net-debt date${b.first_year_share < 1 ? ` (first year counted ${Math.round(b.first_year_share * 100)}%)` : ""}, ` +
       `equity rolled to the cover date, after lease liabilities and minority interest. Terminal value funded at a ${pct(b.ronic)} ` +
       `return on new capital. Target = perpetuity value, ${co.target.horizon_months} months forward at the cost of equity, less dividends; ` +
       `rating bands BUY above +${co.buy_above}%, SELL below -${co.sell_below}%.`;
@@ -265,28 +295,38 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
 
   // ---- outputs and charts -------------------------------------------------------------------
   function render(){
-    const c = co.cases[caseKey], g = Math.min(st.g, st.w - 0.005);
-    $("waccV").textContent = pct(st.w, 2); $("gV").textContent = pct(g, 2) + (g < st.g ? " (capped)" : ""); $("multV").textContent = st.m.toFixed(1) + "x";
-    const vp = perp(c, st.w, g), vx = exitv(c, st.w, st.m), o = vx / co.cmp - 1;
+    const c = co.cases[caseKey], nav = c.nav, g = nav ? st.g : Math.min(st.g, st.w - 0.005);
+    $("waccV").textContent = pct(st.w, 2); $("gV").textContent = pct(g, 2) + (g < st.g ? " (capped)" : ""); $("multV").textContent = nav ? Math.round(st.m).toLocaleString("en-IN") + " MT" : st.m.toFixed(1) + "x";
+    const vp = perp(c, st.w, g, st.m), vx = nav ? perpetuity(c, st.w, Math.min(c.g, st.w - 0.005)) : exitv(c, st.w, st.m), o = vx / co.cmp - 1;
     const wt = whatIfTarget(co, vp), wo = wt / co.cmp - 1;
-    $("oPerp").textContent = inr(vp); $("oPerpS").textContent = `${sgn(vp / co.cmp - 1)} vs the share price`;
+    $("oPerp").textContent = inr(vp); $("oPerpS").textContent = `${sgn(vp / co.cmp - 1)} vs the share price` + (nav ? `; ore lasts to FY${mine(c, st.w, g, st.m).last}` : "");
     $("oExit").textContent = inr(vx); $("oExitS").textContent = `${sgn(o)} vs the share price (cross-check, not the target)`;
     const r = rating(wo, co);
     $("oRate").innerHTML = `<span class="big num" style="font-size:22px">${inr(wt)}</span> <span class="rating ${r}">${r}</span>`;
     $("oRateS").textContent = `Your inputs, same method as the published call (${sgn(wo)}). Not the published rating.`;
-    football(vp, vx); fcff(c); tornado(); bridge(c, st.w, g); grid(c, st.w, g);
+    football(vp, vx); fcff(c); tornado(); bridge(c, st.w, g, st.m); grid(c, st.w, g, st.m);
   }
   // the equity bridge on the published base case and on the reader's inputs, step by step
-  function steps(c, w, g){
+  function steps(c, w, g, r){
+    if (c.nav){
+      const m = mine(c, w, g, r ?? c.nav.reserve), o = c.nav.other, ev = m.pe + m.pt + m.wc;
+      const eb = ev + Object.values(o).reduce((s, v) => s + v, 0), eq = eb * c.roll;
+      return {pe: m.pe, pt: m.pt, wc: m.wc, ev, nd: o.less_net_debt, le: o.less_leases, mi: o.less_minority_interest, cl: o.less_mine_closure,
+        no: o.other_investments, jv: o.joint_venture, eb, rf: eq - eb, eq, vps: eq / c.shares};
+    }
     const pe = pv(c, w), pt = tv(c, w, g) / Math.pow(1 + w, c.terminal_period), ev = pe + pt;
     const L = co.claims || {}, le = L.lease_liabilities || 0, mi = L.minority_interest || 0;
     const eb = ev - c.net_debt - le - mi + c.nonop, ev_ = eb * c.roll;
     return {pe, pt, ev, nd: -c.net_debt, le: -le, mi: -mi, no: c.nonop, eb, rf: ev_ - eb, eq: ev_, vps: ev_ / c.shares};
   }
-  function bridge(c, w, g){
-    const b = co.cases.base, P = steps(b, b.wacc, b.g), U = steps(c, w, g);
+  function bridge(c, w, g, r){
+    const b = co.cases.base, nav = b.nav, P = steps(b, b.wacc, nav ? nav.price_growth : b.g), U = steps(c, w, g, r);
     const f = v => Math.round(v).toLocaleString("en-IN"), d = v => (v >= 0.5 ? "+" : "") + f(v);
-    const rows = [["PV of explicit free cash flow", "pe"], ["PV of terminal value", "pt"], ["Enterprise value", "ev", 1],
+    const rows = nav ? [["PV of the ten forecast years", "pe"], ["PV of later years, until the ore is gone", "pt"], ["PV of working capital recovered", "wc"],
+      ["Value of the mines", "ev", 1], ["Add: net cash", "nd"], ["Less: lease liabilities", "le"], ["Less: minority interest", "mi"],
+      ["Less: mine closure provision", "cl"], ["Add: other investments", "no"], ["Add: joint venture, at cost", "jv"],
+      ["Equity value at the net-debt date", "eb", 1], ["Roll-forward to the cover date", "rf"], ["Equity value at the cover date", "eq", 1]] :
+      [["PV of explicit free cash flow", "pe"], ["PV of terminal value", "pt"], ["Enterprise value", "ev", 1],
       [b.net_debt < 0 ? "Add: net cash" : "Less: net debt", "nd"], ["Less: lease liabilities", "le"], ["Less: minority interest", "mi"],
       ["Add: non-operating assets", "no"], ["Equity value at the net-debt date", "eb", 1], ["Roll-forward to the cover date", "rf"],
       ["Equity value at the cover date", "eq", 1]];
@@ -295,26 +335,26 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
         `<tr class="${tot ? "tot" : ""}"><td>${lab}</td><td class="num">${f(P[k])}</td><td class="num">${f(U[k])}</td><td class="num">${d(U[k] - P[k])}</td></tr>`).join("") +
       `<tr><td>Shares (Cr)</td><td class="num">${b.shares.toFixed(2)}</td><td class="num">${c.shares.toFixed(2)}</td><td></td></tr>` +
       `<tr class="tot"><td>Value per share (INR)</td><td class="num">${P.vps.toFixed(2)}</td><td class="num">${U.vps.toFixed(2)}</td><td class="num">${(U.vps - P.vps >= 0 ? "+" : "") + (U.vps - P.vps).toFixed(2)}</td></tr></table>` +
-      `<div class="note">Perpetuity method. ${caseKey === "base" ? "" : `Your inputs use the ${caseKey} case cash flows. `}Terminal value is ${Math.round(U.pt / U.ev * 100)}% of enterprise value on your inputs.</div>`;
+      `<div class="note">${nav ? "Mine-life method" : "Perpetuity method"}. ${caseKey === "base" ? "" : `Your inputs use the ${caseKey} case cash flows. `}${nav ? "The years after the forecast are" : "Terminal value is"} ${Math.round(U.pt / U.ev * 100)}% of ${nav ? "the value of the mines" : "enterprise value"} on your inputs.</div>`;
   }
   // value per share for WACC and terminal growth around the reader's inputs, active scenario
-  function grid(c, w, g){
+  function grid(c, w, g, r){
     const ws = [-0.01, -0.005, 0, 0.005, 0.01].map(x => w + x), gs = [-0.01, -0.005, 0, 0.005, 0.01].map(x => g + x);
-    const b = co.cases.base, near = (a, x) => Math.abs(a - x) < 1e-9;
-    $("grid").innerHTML = `<table><tr><th>WACC / growth</th>${gs.map(x => `<th>${pct(x)}</th>`).join("")}</tr>` +
+    const b = co.cases.base, nav = c.nav, bg = nav ? b.nav.price_growth : b.g, near = (a, x) => Math.abs(a - x) < 1e-9;
+    $("grid").innerHTML = `<table><tr><th>${nav ? "WACC / price growth" : "WACC / growth"}</th>${gs.map(x => `<th>${pct(x)}</th>`).join("")}</tr>` +
       ws.map(wx => `<tr><th>${pct(wx, 2)}</th>${gs.map(gx => {
-        const cls = (near(wx, w) && near(gx, g) ? "hl " : "") + (caseKey === "base" && near(wx, b.wacc) && near(gx, b.g) ? "pub" : "");
-        return `<td class="num ${cls}">${gx < wx - 0.005 ? Math.round(perp(c, wx, gx)).toLocaleString("en-IN") : "n/a"}</td>`;
+        const cls = (near(wx, w) && near(gx, g) ? "hl " : "") + (caseKey === "base" && near(wx, b.wacc) && near(gx, bg) && (!nav || r === nav.reserve) ? "pub" : "");
+        return `<td class="num ${cls}">${nav || gx < wx - 0.005 ? Math.round(perp(c, wx, gx, r)).toLocaleString("en-IN") : "n/a"}</td>`;
       }).join("")}</tr>`).join("") + `</table>` +
       `<div class="note">Value per share, INR, ${caseKey} case. Filled cell: your inputs${caseKey === "base" ? "; outlined: the published case" : ""}. ` +
-      (c.ronic ? `New capital earns ${pct(c.ronic)} in perpetuity, so growth adds value only while that exceeds the WACC.` : "") + `</div>`;
+      (nav ? `Reserve ${Math.round(r).toLocaleString("en-IN")} MT. Price growth applies only after the forecast, so it moves the value less than the forecast price does.` : c.ronic ? `New capital earns ${pct(c.ronic)} in perpetuity, so growth adds value only while that exceeds the WACC.` : "") + `</div>`;
   }
   function football(vp, vx){
     const svg = $("ff"), W = svg.clientWidth || 700, L = 200, R = 24, top = 10, rowH = 34;
     const rows = co.football.map(m => ({label: m.label, low: m.low, high: m.high, col: "var(--bar)"}));
     const cs = co.cases;
-    rows.push({label: "DCF bear to bull (perpetuity)", low: cs.bear.value, high: cs.bull.value, col: "var(--dcf)", mid: cs.base.value});
-    rows.push({label: "Your inputs: perpetuity / exit", low: Math.min(vp, vx), high: Math.max(vp, vx), col: "var(--bar2)", pts: [vp, vx]});
+    rows.push({label: isNav() ? "Mine life, bear to bull" : "DCF bear to bull (perpetuity)", low: cs.bear.value, high: cs.bull.value, col: "var(--dcf)", mid: cs.base.value});
+    rows.push({label: isNav() ? "Yours: mine life / perpetuity" : "Your inputs: perpetuity / exit", low: Math.min(vp, vx), high: Math.max(vp, vx), col: "var(--bar2)", pts: [vp, vx]});
     rows.push({label: "Published target", low: co.target.target, high: co.target.target, col: "var(--accent)"});
     const vals = rows.flatMap(r => [r.low, r.high]).concat([co.cmp]);
     const hi = Math.max(...vals) * 1.08, x = v => L + (W - L - R) * Math.max(0, v) / hi;
@@ -332,7 +372,7 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
     svg.innerHTML = h;
   }
   function fcff(c){
-    const svg = $("fc"), W = svg.clientWidth || 700, H = 180, L = 52, B = 22, T = 10, n = c.fcff.length;
+    const svg = $("fc"), W = svg.clientWidth || 700, H = 180, L = 52, B = 22, T = 18, n = c.fcff.length;
     const mx = Math.max(...c.fcff, 0), mn = Math.min(...c.fcff, 0), y = v => T + (H - T - B) * (mx - v) / ((mx - mn) || 1);
     const bw = (W - L - 10) / n;
     let h = `<line x1="${L}" x2="${W - 6}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>`;
@@ -348,6 +388,7 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
     const neg = c.fcff.filter(f => f < 0).length;
     $("fcNote").textContent = neg ? `Negative while the build-out is funded (${neg} year${neg > 1 ? "s" : ""}); the value depends on the years after it.` :
       "Positive in every forecast year.";
+    if (c.nav) $("fcNote").textContent += ` Mining continues after these ten years, to FY${c.nav.last_year} in this case.`;
   }
   function tornado(){
     const svg = $("tor"), W = svg.clientWidth || 700, L = 230, R = 30, T = 8, rh = 28, d = co.tornado, base = co.tornado_base;
@@ -390,9 +431,9 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
         <td class="num">${c.peak_nd_ebitda.toFixed(2)}x <span class="sub">${c.peak_nd_ebitda_year}</span></td>
         <td class="num">${c.min_interest_cover.toFixed(1)}x</td><td class="num">${Math.round(c.peak_revolver).toLocaleString("en-IN")}</td></tr>`;
     };
-    const rev = (S.reverse || []).map(r => `<li><b>${r.label}:</b> ${r.shock == null ? r.result + `: leverage stays inside the reference level, but value falls to ${inr(r.at_shock.value_per_share)}. This shock destroys value, not solvency`
+    const rev = (S.reverse || []).map(r => `<li><b>${r.label}:</b> ${r.unit ? `${r.result} (value ${inr(r.at_shock.value_per_share)})` : r.shock == null ? r.result + `: leverage stays inside the reference level, but value falls to ${inr(r.at_shock.value_per_share)}. This shock destroys value, not solvency`
       : `breaches at ${r.shock > 0 ? "+" : ""}${r.shock} (peak ${r.at_shock.peak_nd_ebitda.toFixed(2)}x, value ${inr(r.at_shock.value_per_share)})`}</li>`).join("");
-    el.innerHTML = `<table class="st"><tr><th>Stress (each rebuilds the three-statement model)</th><th>Value/share</th><th>vs base</th>
+    el.innerHTML = `<table class="st"><tr><th>Stress (each ${isNav() ? "re-runs the valuation" : "rebuilds the three-statement model"})</th><th>Value/share</th><th>vs base</th>
       <th>Peak net debt/EBITDA</th><th>Min EBITDA/interest</th><th>Revolver peak (Cr)</th></tr>${tr(S.base, true)}${S.cases.map(c => tr(c)).join("")}</table>
       <p class="note">Red rows breach a reference level: ${t.value}x net debt/EBITDA (${t.kind}) or ${ic.value}x interest cover (${ic.kind}).
       Source: ${t.source}</p><ul class="note">${rev}</ul>
@@ -402,14 +443,14 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
   function recon(){
     const R = co.reconciliation || {}, order = ["bear", "base", "bull"].filter(k => R[k]);
     const rows = order.map(k => {
-      const page = perp(co.cases[k], co.cases[k].wacc, co.cases[k].g), py = R[k].python, xl = R[k].excel;
-      const ok = Math.round(page) === py && (xl == null || Math.abs(xl - page) < 0.01);
-      return `<tr><td>${k[0].toUpperCase() + k.slice(1)}</td><td class="num">${inr(py)}</td>
+      const c = co.cases[k], page = perp(c, c.wacc, c.nav ? c.nav.price_growth : c.g), py = R[k].python, xl = R[k].excel;
+      const ok = (c.nav ? Math.abs(page - py) < 1e-6 : Math.round(page) === py) && (xl == null || Math.abs(xl - page) < 0.01);
+      return `<tr><td>${k[0].toUpperCase() + k.slice(1)}</td><td class="num">${c.nav ? "INR " + py.toFixed(2) : inr(py)}</td>
         <td class="num">${xl == null ? "n/a" : "INR " + xl.toFixed(2)}</td><td class="num">INR ${page.toFixed(2)}</td>
         <td class="${ok ? "ok" : "bad"}">${ok ? "match" : "MISMATCH"}</td></tr>`;
     }).join("");
     const run = (R.base || {}).excel_run;
-    $("recon").innerHTML = `<table><tr><th>Perpetuity value per share, same inputs</th><th>Python (model.py)</th>
+    $("recon").innerHTML = `<table><tr><th>${isNav() ? "Mine-life" : "Perpetuity"} value per share, same inputs</th><th>Python (${isNav() ? "nav.py" : "model.py"})</th>
       <th>Excel (recalculated in LibreOffice${run ? ", " + run.slice(0, 10) : ""})</th><th>This page (JavaScript)</th><th></th></tr>${rows}</table>`;
   }
   // what has happened since each published call, against the benchmark; interim until the horizon
@@ -435,7 +476,7 @@ footer{margin:40px 0 50px;font-size:12.5px;color:var(--muted);border-top:1px sol
   }
   function init(){ tabs(); call(); track(); recon(); status(); controls(); setCase("base"); stress(); }
   window.addEventListener("resize", render);
-  window.ERIP_CALC = {perp, exitv, published, whatIfTarget};
+  window.ERIP_CALC = {perp, perpetuity, exitv, published, whatIfTarget};
   init();
 })();
 </script>

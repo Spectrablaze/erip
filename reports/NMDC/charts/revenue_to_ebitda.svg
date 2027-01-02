@@ -1,0 +1,64 @@
+<svg preserveAspectRatio="xMidYMid meet" width="680" height="250" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 680 250">
+<rect width="680" height="250" x="0" y="0" fill="none"></rect>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" xml:space="preserve" y="5" transform="translate(0 2)" fill="#5b6875">INR Cr</text>
+<path d="M40.8 216.5L672 216.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-linecap="round" class="zr6-cls-27"></path>
+<path d="M-31 0l62 0l0 11l-62 0Z" transform="translate(85.8857 224)" fill="none" pointer-events="visible" class="zr6-cls-27"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5.5" transform="translate(85.8857 224)" fill="#5b6875">Revenue</text>
+<path d="M-31 0l62 0l0 22l-62 0Z" transform="translate(176.0571 224)" fill="none" pointer-events="visible" class="zr6-cls-27"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" xml:space="preserve" y="5.5" transform="translate(176.0571 224)" fill="#5b6875">Royalty and </text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="16.5" transform="translate(176.0571 224)" fill="#5b6875">levies</text>
+<path d="M-31 0l62 0l0 22l-62 0Z" transform="translate(266.2286 224)" fill="none" pointer-events="visible" class="zr6-cls-27"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" xml:space="preserve" y="5.5" transform="translate(266.2286 224)" fill="#5b6875">Materials and</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" xml:space="preserve" y="16.5" transform="translate(266.2286 224)" fill="#5b6875"> coil</text>
+<path d="M-31 0l62 0l0 11l-62 0Z" transform="translate(356.4 224)" fill="none" pointer-events="visible" class="zr6-cls-27"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5.5" transform="translate(356.4 224)" fill="#5b6875">Employees</text>
+<path d="M-31 0l62 0l0 22l-62 0Z" transform="translate(446.5714 224)" fill="none" pointer-events="visible" class="zr6-cls-27"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" xml:space="preserve" y="5.5" transform="translate(446.5714 224)" fill="#5b6875">Selling and </text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="16.5" transform="translate(446.5714 224)" fill="#5b6875">admin</text>
+<path d="M-31 0l62 0l0 22l-62 0Z" transform="translate(536.7429 224)" fill="none" pointer-events="visible" class="zr6-cls-27"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" xml:space="preserve" y="5.5" transform="translate(536.7429 224)" fill="#5b6875">All other </text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="16.5" transform="translate(536.7429 224)" fill="#5b6875">costs</text>
+<path d="M-31 0l62 0l0 11l-62 0Z" transform="translate(626.9143 224)" fill="none" pointer-events="visible" class="zr6-cls-27"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5.5" transform="translate(626.9143 224)" fill="#5b6875">EBITDA</text>
+<path d="M68.9 216l34 0l0 0l-34 0Z" fill="none" pointer-events="visible" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr6-cls-27"></path>
+<path d="M159.1 216l34 0l0 -98.6l-34 0Z" fill="none" pointer-events="visible" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr6-cls-27"></path>
+<path d="M249.2 216l34 0l0 -73.2l-34 0Z" fill="none" pointer-events="visible" ecmeta_series_index="0" ecmeta_data_index="2" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr6-cls-27"></path>
+<path d="M339.4 216l34 0l0 -64.1l-34 0Z" fill="none" pointer-events="visible" ecmeta_series_index="0" ecmeta_data_index="3" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr6-cls-27"></path>
+<path d="M429.6 216l34 0l0 -56.9l-34 0Z" fill="none" pointer-events="visible" ecmeta_series_index="0" ecmeta_data_index="4" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr6-cls-27"></path>
+<path d="M519.7 216l34 0l0 -43.5l-34 0Z" fill="none" pointer-events="visible" ecmeta_series_index="0" ecmeta_data_index="5" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr6-cls-27"></path>
+<path d="M609.9 216l34 0l0 0l-34 0Z" fill="none" pointer-events="visible" ecmeta_series_index="0" ecmeta_data_index="6" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr6-cls-27"></path>
+<path d="M68.9 216l34 0l0 -150.7l-34 0Z" fill="#0b3d62" ecmeta_series_index="1" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr6-cls-28"></path>
+<path d="M159.1 117.4l34 0l0 -52.1l-34 0Z" fill="#b3261e" ecmeta_series_index="2" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr6-cls-29"></path>
+<path d="M249.2 142.8l34 0l0 -25.4l-34 0Z" fill="#b3261e" ecmeta_series_index="2" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr6-cls-29"></path>
+<path d="M339.4 151.9l34 0l0 -9.1l-34 0Z" fill="#b3261e" ecmeta_series_index="2" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr6-cls-29"></path>
+<path d="M429.6 159.1l34 0l0 -7.2l-34 0Z" fill="#b3261e" ecmeta_series_index="2" ecmeta_data_index="4" ecmeta_ssr_type="chart" class="zr6-cls-29"></path>
+<path d="M519.7 172.5l34 0l0 -13.4l-34 0Z" fill="#b3261e" ecmeta_series_index="2" ecmeta_data_index="5" ecmeta_ssr_type="chart" class="zr6-cls-29"></path>
+<path d="M609.9 216l34 0l0 -43.5l-34 0Z" fill="#c2691c" ecmeta_series_index="3" ecmeta_data_index="6" ecmeta_ssr_type="chart" class="zr6-cls-30"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:400;" y="-5" transform="translate(85.8857 62.2663)" fill="#5b6875">32,071</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:400;" y="5" transform="translate(176.0571 120.3517)" fill="#b3261e">(11,082)</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:400;" y="5" transform="translate(266.2286 145.7928)" fill="#b3261e">(5,413)</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:400;" y="5" transform="translate(356.4 154.9155)" fill="#b3261e">(1,941)</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:400;" y="5" transform="translate(446.5714 162.1159)" fill="#b3261e">(1,532)</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:400;" y="5" transform="translate(536.7429 175.478)" fill="#b3261e">(2,843)</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:700;" y="-5" transform="translate(626.9143 169.478)" fill="#c2691c">9,260</text>
+<style ><![CDATA[
+.zr6-cls-27:hover {
+pointer-events:none;
+}
+.zr6-cls-28:hover {
+cursor:pointer;
+fill:rgba(12,67,107,1);
+}
+.zr6-cls-29:hover {
+cursor:pointer;
+fill:rgba(196,41,33,1);
+}
+.zr6-cls-30:hover {
+cursor:pointer;
+fill:rgba(213,115,30,1);
+}
+
+]]>
+
+</style>
+</svg>

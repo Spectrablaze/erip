@@ -1,0 +1,59 @@
+<svg preserveAspectRatio="xMidYMid meet" width="680" height="240" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 680 240">
+<rect width="680" height="240" x="0" y="0" fill="none"></rect>
+<path d="M26.8 218.5L600 218.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr23-cls-103"></path>
+<path d="M26.8 170.5L600 170.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr23-cls-103"></path>
+<path d="M26.8 122.5L600 122.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr23-cls-103"></path>
+<path d="M26.8 74.5L600 74.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr23-cls-103"></path>
+<path d="M26.8 26.5L600 26.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr23-cls-103"></path>
+<path d="M26.8 218.5L600 218.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-linecap="round" class="zr23-cls-103"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(20.8 218)" fill="#5b6875">60</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(20.8 170)" fill="#5b6875">80</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(20.8 122)" fill="#5b6875">100</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(20.8 74)" fill="#5b6875">120</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(20.8 26)" fill="#5b6875">140</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(34.5459 226)" fill="#5b6875">Dec-23</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(81.0216 226)" fill="#5b6875">Mar-24</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(127.4973 226)" fill="#5b6875">Jun-24</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(173.973 226)" fill="#5b6875">Sep-24</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(220.4486 226)" fill="#5b6875">Dec-24</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(266.9243 226)" fill="#5b6875">Mar-25</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(313.4 226)" fill="#5b6875">Jun-25</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(359.8757 226)" fill="#5b6875">Sep-25</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(406.3514 226)" fill="#5b6875">Dec-25</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(452.827 226)" fill="#5b6875">Mar-26</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(499.3027 226)" fill="#5b6875">Jun-26</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(545.7784 226)" fill="#5b6875">Sep-26</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(592.2541 226)" fill="#5b6875">Dec-26</text>
+<g clip-path="url(#zr23-c0)">
+<path d="M34.5 122L50 110.2L65.5 103.3L81 131.1L96.5 70.9L112 64.2L127.5 80.2L143 85.5L158.5 107.1L174 81.7L189.5 108.1L205 98.7L220.4 135.7L235.9 135L251.4 147.4L266.9 125.4L282.4 139.5L297.9 117.7L313.4 121.5L328.9 118.9L344.4 125.8L359.9 99.7L375.4 101.6L390.9 108.1L406.4 76.4L421.8 83.1L437.3 81.2L452.8 100.2L468.3 51.7L483.8 59.8L499.3 69.4L514.8 69.9L530.3 59.1L545.8 99.2L561.3 130.6L576.8 123L592.3 139.3" fill="none" pointer-events="visible" stroke="#c2691c" stroke-width="1.8" stroke-linejoin="bevel" class="zr23-cls-105"></path>
+</g>
+<g clip-path="url(#zr23-c1)">
+<path d="M34.5 122L50 122L65.5 119.1L81 115.5L96.5 112.4L112 113.1L127.5 96.8L143 86.5L158.5 83.4L174 76.9L189.5 94.6L205 95.6L220.4 100.9L235.9 102.3L251.4 117.7L266.9 102.3L282.4 93.2L297.9 88.6L313.4 80.2L328.9 88.4L344.4 92.2L359.9 90.1L375.4 77.8L390.9 72.6L406.4 73.5L421.8 82.4L437.3 83.8L452.8 115.3L468.3 97L483.8 101.8L499.3 98.5L514.8 92.7L530.3 96.1L545.8 112.2L561.3 107.4L576.8 73.3L592.3 82.9" fill="none" pointer-events="visible" stroke="#0b3d62" stroke-width="1.2" stroke-linejoin="bevel" class="zr23-cls-105"></path>
+</g>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:700;" xml:space="preserve" transform="translate(600.254 139.28)" fill="#c2691c">NMDC 93</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;font-weight:700;" xml:space="preserve" transform="translate(600.254 82.88)" fill="#0b3d62">NIFTY 50 116</text>
+<path d="M26.8 122.5L600 122.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-dasharray="4,4" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr23-cls-103"></path>
+<defs >
+<clipPath id="zr23-c0">
+<path d="M25 25.1l576 0l0 193.8l-576 0Z" fill="#000" class="zr23-cls-104"></path>
+</clipPath>
+<clipPath id="zr23-c1">
+<path d="M26 25.4l576 0l0 193.2l-576 0Z" fill="#000" class="zr23-cls-104"></path>
+</clipPath>
+</defs>
+<style ><![CDATA[
+.zr23-cls-103:hover {
+pointer-events:none;
+}
+.zr23-cls-104:hover {
+cursor:pointer;
+fill:rgba(0,0,0,1);
+}
+.zr23-cls-105:hover {
+cursor:pointer;
+}
+
+]]>
+
+</style>
+</svg>

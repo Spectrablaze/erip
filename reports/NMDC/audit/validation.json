@@ -1,0 +1,75 @@
+{
+ "ticker": "NMDC",
+ "validated_at": "2027-01-02T20:18:10",
+ "status": "PASS WITH NOTES",
+ "failed": [],
+ "notes": [
+  "2 explained check exception(s)",
+  "1 web citation(s) without a URL",
+  "stress breaches: The FY23 price fall repeats in FY28 (-28%), Spending of INR 45,000 Cr, no extra output, Two state plants do not pay for a year, Karnataka tax paid in FY28, nothing recovered, Combined: Fitch price, INR 45,000 Cr, plants unpaid"
+ ],
+ "checks": {
+  "three_statement": {
+   "status": "PASS",
+   "detail": "17 checks; 0 blocking failures; 2 explained exception(s); 0 unexplained"
+  },
+  "workbook": {
+   "status": "PASS",
+   "detail": "verified 2027-01-02T20:00:47",
+   "run_at": "2027-01-02T20:00:47"
+  },
+  "citations": {
+   "status": "PASS",
+   "detail": "DERIVED 13, EXTERNAL 10, VERIFIED 32; evidence types: ANALYST 1, DERIVED 13, GUIDANCE 6, MARKET 2, REPORTED 32, THIRD_PARTY_FORECAST 1",
+   "counts": {
+    "DERIVED": 13,
+    "VERIFIED": 32,
+    "EXTERNAL": 10
+   },
+   "records": 55,
+   "evidence_types": {
+    "DERIVED": 13,
+    "REPORTED": 32,
+    "GUIDANCE": 6,
+    "THIRD_PARTY_FORECAST": 1,
+    "MARKET": 2,
+    "ANALYST": 1
+   },
+   "forward_support": {
+    "production_volume": "GUIDANCE",
+    "reference_price": "THIRD_PARTY_FORECAST",
+    "volume": "GUIDANCE",
+    "capex_pct_sales": "GUIDANCE",
+    "segment_capex_intensity": "GUIDANCE"
+   }
+  },
+  "sources": {
+   "status": "PASS",
+   "detail": "9 input documents hashed; kb/annual_report MATCH, kb/concall MATCH, kb/investor_presentation MATCH"
+  },
+  "stress": {
+   "status": "PASS",
+   "detail": "8 cases, run 2027-01-02T19:59:48; 0 invariant violation(s); 5 case(s) breach a reference level"
+  },
+  "typed_numbers": {
+   "status": "PASS",
+   "detail": "0 model output(s) typed into 15 file(s)"
+  },
+  "call_ledger": {
+   "status": "PASS",
+   "detail": "standing call v1 SELL 55"
+  }
+ },
+ "dates": {
+  "cover_date": "2026-12-29",
+  "balance_sheet_date": "2026-03-31",
+  "last_actual_period": "Mar-26",
+  "forecast": "Mar-27E to Mar-36E",
+  "model_run": "2027-01-02T19:12:19"
+ },
+ "call": {
+  "rating": "SELL",
+  "target": 55.0,
+  "version": 1
+ }
+}

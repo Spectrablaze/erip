@@ -18,17 +18,22 @@ assumptions before any valuation is computed.
 
 | Company | Rating | Target | Price at cover | Report | Model | Audit trail |
 |---|---|---|---|---|---|---|
+| **NMDC Ltd** (NMDC) | SELL | INR 55 | INR 64.85 (29 Dec 2026) | [PDF, 22 pp](reports/NMDC/NMDC%20Ltd%20-%20Equity%20Research%20Report.pdf) | [Excel, live formulas](reports/NMDC/NMDC_Ltd_ERIP_Model.xlsx) | [assumptions, strategy, comps, macro](reports/NMDC/audit/) |
 | **Trent Ltd** (TRENT) | SELL | INR 875 | INR 2,971 (14 Oct 2026) | [PDF, 20 pp](reports/TRENT/Trent%20Ltd%20-%20Equity%20Research%20Report.pdf) | [Excel, live formulas](reports/TRENT/Trent_Ltd_ERIP_Model.xlsx) | [assumptions, strategy, comps, macro](reports/TRENT/audit/) |
 | **JSW Infrastructure Ltd** (JSWINFRA) | SELL | INR 130 | INR 357.45 (1 Oct 2026) | [PDF, 22 pp](reports/JSWINFRA/JSW%20Infrastructure%20-%20Equity%20Research%20Report.pdf) | [Excel, live formulas](reports/JSWINFRA/JSW_Infrastructure_Ltd_ERIP_Model.xlsx) | [assumptions, strategy, comps, macro](reports/JSWINFRA/audit/) |
 | **Adani Ports and SEZ Ltd** (ADANIPORTS) | SELL | INR 575 | INR 1,695 (7 Aug 2026) | [PDF, 33 pp](reports/ADANIPORTS/Adani%20Ports%20-%20Equity%20Research%20Report.pdf) | [Excel, live formulas](reports/ADANIPORTS/Adani_Ports_and_Special_Economic_Zone_Ltd_ERIP_Model.xlsx) | [assumptions, strategy, comps, macro, audit book](reports/ADANIPORTS/audit/) |
 
-**[Trent validation pack](https://spectrablaze.github.io/erip/validation/TRENT.html)** and **[JSW Infrastructure validation pack](https://spectrablaze.github.io/erip/validation/JSWINFRA.html)**: the working
+**[NMDC validation pack](https://spectrablaze.github.io/erip/validation/NMDC.html)**, **[Trent validation pack](https://spectrablaze.github.io/erip/validation/TRENT.html)** and **[JSW Infrastructure validation pack](https://spectrablaze.github.io/erip/validation/JSWINFRA.html)**: the working
 behind the published valuation on one page, so it can be checked rather than trusted. It shows every three-statement
 check with its tolerance, history reconciled to the annual report, Python against Excel on every line, the
 enterprise-to-equity bridge, a WACC by terminal-growth grid, each assumption traced from source to value, and a list
 of known limitations.
 
 <table>
+<tr>
+<td><img src="docs/img/nmdc_cover.png" width="380" alt="NMDC report cover"></td>
+<td><img src="docs/img/nmdc_valuation.png" width="380" alt="NMDC valuation range and relative valuation"></td>
+</tr>
 <tr>
 <td><img src="docs/img/trent_cover.png" width="380" alt="Trent report cover"></td>
 <td><img src="docs/img/trent_valuation.png" width="380" alt="Trent relative valuation and football field"></td>
@@ -42,6 +47,19 @@ of known limitations.
 <td><img src="docs/img/apsez_valuation.png" width="380" alt="Adani Ports investment view"></td>
 </tr>
 </table>
+
+### What the NMDC note argues, in brief
+
+- NMDC is India's largest iron ore miner, with net cash and low mining costs. Government levies take about 42% of its ore price
+  before any other cost is paid, and it has little control over that price.
+- The value is the ore that can be mined, year by year, until the 1,891 MT reserve runs out in FY53. There is no terminal value.
+  It gives INR 53.4 a share (bear 35.0, bull 73.4) against a price of INR 64.85. Target INR 55, SELL.
+- The model takes NMDC's average price from INR 5,465 a tonne in FY27 to 4,693 in FY29, following S&P's global forecast, while
+  INR 32,000 Cr goes into expansion over FY27-FY31.
+- It is a close call. An ore price 0.7% above that path from FY28 makes it a HOLD, and ore holding at INR 5,420 through FY30
+  would put the value at INR 75.
+- Four dated falsifiers are logged: an average ore price of INR 5,060 a tonne in H1 FY28, FY27 sales of 54 MT, FY27 cash cost of
+  INR 1,250 a tonne or less, and trade dues from two state steel plants below INR 7,000 Cr by March 2027.
 
 ### What the Trent note argues, in brief
 
@@ -105,6 +123,8 @@ Applied the same way in the reports, the Excel models and the web page, and reco
   less the next year's dividend, rounded to INR 5. Exit multiples are reported as a cross-check, never
   averaged in. For both companies, a 10x exit would need perpetual growth close to or above the WACC
   at the company's own return on capital. So it isn't used as the target.
+- **Miners**: for NMDC the target uses a mine-life value in place of the perpetuity DCF. The ten forecast years are followed by
+  the remaining reserve, mined year by year until it is gone. The perpetuity DCF is shown as a cross-check.
 - **Rating** follows mechanically from the upside to target: BUY above +15%, SELL below -10%, HOLD
   between.
 - **Equity bridge**:
@@ -240,6 +260,8 @@ skills/
   india-macro-pack/              dated macro figures with staleness audit
   research-note-update/          quarterly update notes that score the standing call
 reports/
+  NMDC/                          report PDF, Excel model, charts, audit trail
+  TRENT/                         report PDF, Excel model, charts, audit trail
   JSWINFRA/                      report PDF, Excel model, charts, audit trail
   ADANIPORTS/                    report PDF, Excel model, charts, audit trail
 docs/img/                        report previews

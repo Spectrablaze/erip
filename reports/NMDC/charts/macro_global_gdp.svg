@@ -1,0 +1,104 @@
+<svg preserveAspectRatio="xMidYMid meet" width="680" height="288" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 680 288">
+<rect width="680" height="288" x="0" y="0" fill="none"></rect>
+<path d="M15.6 266.5L668 266.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr0-cls-0"></path>
+<path d="M15.6 207.5L668 207.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr0-cls-0"></path>
+<path d="M15.6 148.5L668 148.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr0-cls-0"></path>
+<path d="M15.6 89.5L668 89.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr0-cls-0"></path>
+<path d="M15.6 30.5L668 30.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-width="0.8" stroke-dasharray="4,4" class="zr0-cls-0"></path>
+<path d="M15.6 266.5L668 266.5" fill="none" pointer-events="visible" stroke="#dbe3ea" stroke-linecap="round" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(9.6 266)" fill="#5b6875">0</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(9.6 207)" fill="#5b6875">2</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(9.6 148)" fill="#5b6875">4</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(9.6 89)" fill="#5b6875">6</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" transform="translate(9.6 30)" fill="#5b6875">8</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(56.375 274)" fill="#5b6875">World</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(137.925 274)" fill="#5b6875">Advanced</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" xml:space="preserve" y="5" transform="translate(219.475 274)" fill="#5b6875">Emerging markets</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" xml:space="preserve" y="5" transform="translate(301.025 274)" fill="#5b6875">United States</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" xml:space="preserve" y="5" transform="translate(382.575 274)" fill="#5b6875">Euro area</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(464.125 274)" fill="#5b6875">China</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(545.675 274)" fill="#5b6875">Japan</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="5" transform="translate(627.225 274)" fill="#5b6875">India</text>
+<path d="M27 162.8L42.6 162.8A2 2 0 0 1 44.6 164.8L44.6 266L25 266L25 164.8A2 2 0 0 1 27 162.8Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M108.5 207L124.2 207A2 2 0 0 1 126.2 209L126.2 266L106.5 266L106.5 209A2 2 0 0 1 108.5 207Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M190.1 133.3L205.7 133.3A2 2 0 0 1 207.7 135.3L207.7 266L188.1 266L188.1 135.3A2 2 0 0 1 190.1 133.3Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M271.6 198.2L287.3 198.2A2 2 0 0 1 289.3 200.2L289.3 266L269.6 266L269.6 200.2A2 2 0 0 1 271.6 198.2Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M353.2 230.6L368.8 230.6A2 2 0 0 1 370.8 232.6L370.8 266L351.2 266L351.2 232.6A2 2 0 0 1 353.2 230.6Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="4" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M434.7 118.5L450.4 118.5A2 2 0 0 1 452.4 120.5L452.4 266L432.7 266L432.7 120.5A2 2 0 0 1 434.7 118.5Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="5" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M516.3 230.6L531.9 230.6A2 2 0 0 1 533.9 232.6L533.9 266L514.3 266L514.3 232.6A2 2 0 0 1 516.3 230.6Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="6" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M597.8 35.9L613.5 35.9A2 2 0 0 1 615.5 37.9L615.5 266L595.8 266L595.8 37.9A2 2 0 0 1 597.8 35.9Z" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="7" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M48.6 174.6L64.2 174.6A2 2 0 0 1 66.2 176.6L66.2 266L46.6 266L46.6 176.6A2 2 0 0 1 48.6 174.6Z" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M130.1 204.1L145.7 204.1A2 2 0 0 1 147.7 206.1L147.7 266L128.1 266L128.1 206.1A2 2 0 0 1 130.1 204.1Z" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M211.7 156.9L227.3 156.9A2 2 0 0 1 229.3 158.9L229.3 266L209.7 266L209.7 158.9A2 2 0 0 1 211.7 156.9Z" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M293.2 198.2L308.8 198.2A2 2 0 0 1 310.8 200.2L310.8 266L291.2 266L291.2 200.2A2 2 0 0 1 293.2 198.2Z" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M374.8 233.6L390.4 233.6A2 2 0 0 1 392.4 235.6L392.4 266L372.8 266L372.8 235.6A2 2 0 0 1 374.8 233.6Z" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="4" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M456.3 133.3L471.9 133.3A2 2 0 0 1 473.9 135.3L473.9 266L454.3 266L454.3 135.3A2 2 0 0 1 456.3 133.3Z" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="5" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M537.9 245.4L553.5 245.4A2 2 0 0 1 555.5 247.4L555.5 266L535.9 266L535.9 247.4A2 2 0 0 1 537.9 245.4Z" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="6" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M619.4 59.5L635 59.5A2 2 0 0 1 637 61.5L637 266L617.4 266L617.4 61.5A2 2 0 0 1 619.4 59.5Z" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="7" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M70.1 165.7L85.8 165.7A2 2 0 0 1 87.8 167.7L87.8 266L68.1 266L68.1 167.7A2 2 0 0 1 70.1 165.7Z" fill="#7fb2d1" ecmeta_series_index="2" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-3"></path>
+<path d="M151.7 212.9L167.3 212.9A2 2 0 0 1 169.3 214.9L169.3 266L149.7 266L149.7 214.9A2 2 0 0 1 151.7 212.9Z" fill="#7fb2d1" ecmeta_series_index="2" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr0-cls-3"></path>
+<path d="M233.2 136.2L248.9 136.2A2 2 0 0 1 250.9 138.2L250.9 266L231.2 266L231.2 138.2A2 2 0 0 1 233.2 136.2Z" fill="#7fb2d1" ecmeta_series_index="2" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr0-cls-3"></path>
+<path d="M314.8 198.2L330.4 198.2A2 2 0 0 1 332.4 200.2L332.4 266L312.8 266L312.8 200.2A2 2 0 0 1 314.8 198.2Z" fill="#7fb2d1" ecmeta_series_index="2" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr0-cls-3"></path>
+<path d="M396.3 230.6L412 230.6A2 2 0 0 1 414 232.6L414 266L394.3 266L394.3 232.6A2 2 0 0 1 396.3 230.6Z" fill="#7fb2d1" ecmeta_series_index="2" ecmeta_data_index="4" ecmeta_ssr_type="chart" class="zr0-cls-3"></path>
+<path d="M477.9 148L493.5 148A2 2 0 0 1 495.5 150L495.5 266L475.9 266L475.9 150A2 2 0 0 1 477.9 148Z" fill="#7fb2d1" ecmeta_series_index="2" ecmeta_data_index="5" ecmeta_ssr_type="chart" class="zr0-cls-3"></path>
+<path d="M559.4 245.4L575.1 245.4A2 2 0 0 1 577.1 247.4L577.1 266L557.4 266L557.4 247.4A2 2 0 0 1 559.4 245.4Z" fill="#7fb2d1" ecmeta_series_index="2" ecmeta_data_index="6" ecmeta_ssr_type="chart" class="zr0-cls-3"></path>
+<path d="M641 59.5L656.6 59.5A2 2 0 0 1 658.6 61.5L658.6 266L639 266L639 61.5A2 2 0 0 1 641 59.5Z" fill="#7fb2d1" ecmeta_series_index="2" ecmeta_data_index="7" ecmeta_ssr_type="chart" class="zr0-cls-3"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(34.7897 159.75)" fill="#5b6875">3.5%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(116.3397 204)" fill="#5b6875">2%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(197.8897 130.25)" fill="#5b6875">4.5%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(279.4397 195.15)" fill="#5b6875">2.3%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(360.9897 227.6)" fill="#5b6875">1.2%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(442.5397 115.5)" fill="#5b6875">5%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(524.0897 227.6)" fill="#5b6875">1.2%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(605.6397 32.9)" fill="#5b6875">7.8%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(56.375 171.55)" fill="#5b6875">3.1%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(137.925 201.05)" fill="#5b6875">2.1%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(219.475 153.85)" fill="#5b6875">3.7%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(301.025 195.15)" fill="#5b6875">2.3%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(382.575 230.55)" fill="#5b6875">1.1%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(464.125 130.25)" fill="#5b6875">4.5%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(545.675 242.35)" fill="#5b6875">0.7%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(627.225 56.5)" fill="#5b6875">7%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(77.9603 162.7)" fill="#5b6875">3.4%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(159.5103 209.9)" fill="#5b6875">1.8%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(241.0603 133.2)" fill="#5b6875">4.4%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(322.6103 195.15)" fill="#5b6875">2.3%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(404.1603 227.6)" fill="#5b6875">1.2%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(485.7103 145)" fill="#5b6875">4%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(567.2603 242.35)" fill="#5b6875">0.7%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" y="-5" transform="translate(648.8103 56.5)" fill="#5b6875">7%</text>
+<path d="M0 0l146.3 0l0 10l-146.3 0Z" transform="translate(266.85 0)" fill="rgb(0,0,0)" fill-opacity="0" stroke="#b7b9be" stroke-width="0" class="zr0-cls-0"></path>
+<path d="M2 0L6 0A2 2 0 0 1 8 2L8 6A2 2 0 0 1 6 8L2 8A2 2 0 0 1 0 6L0 2A2 2 0 0 1 2 0Z" transform="translate(266.85 1)" fill="#0b3d62" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="legend" ecmeta_silent="true" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" x="13" y="4" transform="translate(266.85 1)" fill="#5b6875">2025A</text>
+<path d="M0 -1l42.1 0l0 10l-42.1 0Z" transform="translate(266.85 1)" fill="none" pointer-events="visible" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="legend" class="zr0-cls-4"></path>
+<path d="M2 0L6 0A2 2 0 0 1 8 2L8 6A2 2 0 0 1 6 8L2 8A2 2 0 0 1 0 6L0 2A2 2 0 0 1 2 0Z" transform="translate(318.95 1)" fill="#1173a8" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="legend" ecmeta_silent="true" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" x="13" y="4" transform="translate(318.95 1)" fill="#5b6875">2026P</text>
+<path d="M0 -1l42.1 0l0 10l-42.1 0Z" transform="translate(318.95 1)" fill="none" pointer-events="visible" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="legend" class="zr0-cls-4"></path>
+<path d="M2 0L6 0A2 2 0 0 1 8 2L8 6A2 2 0 0 1 6 8L2 8A2 2 0 0 1 0 6L0 2A2 2 0 0 1 2 0Z" transform="translate(371.05 1)" fill="#7fb2d1" ecmeta_series_index="2" ecmeta_data_index="2" ecmeta_ssr_type="legend" ecmeta_silent="true" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:Carlito, Calibri, 'DejaVu Sans', sans-serif;" x="13" y="4" transform="translate(371.05 1)" fill="#5b6875">2027P</text>
+<path d="M0 -1l42.1 0l0 10l-42.1 0Z" transform="translate(371.05 1)" fill="none" pointer-events="visible" ecmeta_series_index="2" ecmeta_data_index="2" ecmeta_ssr_type="legend" class="zr0-cls-4"></path>
+<style ><![CDATA[
+.zr0-cls-0:hover {
+pointer-events:none;
+}
+.zr0-cls-1:hover {
+cursor:pointer;
+fill:rgba(12,67,107,1);
+}
+.zr0-cls-2:hover {
+cursor:pointer;
+fill:rgba(18,126,184,1);
+}
+.zr0-cls-3:hover {
+cursor:pointer;
+fill:rgba(139,195,229,1);
+}
+.zr0-cls-4:hover {
+cursor:pointer;
+fill:rgba(0,0,0,0);
+}
+
+]]>
+
+</style>
+</svg>

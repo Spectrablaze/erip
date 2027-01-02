@@ -75,6 +75,19 @@
       "horizon_days": 365,
       "source": "NSE close 14 Oct 2026 (Screener export); NIFTY 50 close 22,622.70 (BusinessLine / Moneycontrol, 14 Oct 2026)",
       "observations": []
+    },
+    {
+      "ticker": "NMDC",
+      "version": 1,
+      "rating": "SELL",
+      "target": 55.0,
+      "date": "2026-12-29",
+      "price_at_call": 64.85,
+      "benchmark_name": "NIFTY 50",
+      "benchmark_at_call": 25274.85,
+      "horizon_days": 365,
+      "source": "NMDC.NS and ^NSEI closes 29 Dec 2026, Yahoo Finance history; rating and target finalised 2 Jan 2027 on this price",
+      "observations": []
     }
   ]
 }
